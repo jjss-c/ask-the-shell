@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>來一卦吧｜易經金錢卦</title>
+<meta name="description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。易經金錢卦網頁小工具，僅供娛樂參考。">
+<meta name="theme-color" content="#0b0906">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="來一卦吧">
+<meta property="og:title" content="來一卦吧｜搖龜殼、擲銅錢，古書幫你翻到那一卦">
+<meta property="og:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。">
+<meta property="og:url" content="https://jjss-c.github.io/ask-the-shell/">
+<meta property="og:image" content="https://jjss-c.github.io/ask-the-shell/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="來一卦吧：深夜油燈下的龜殼與銅錢">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="來一卦吧｜搖龜殼、擲銅錢，古書幫你翻到那一卦">
+<meta name="twitter:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。">
+<meta name="twitter:image" content="https://jjss-c.github.io/ask-the-shell/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0906;--gold:#d9b26a;--gold2:#f3dca4;--paper:#f2e8d2;--ink:#2a211a;--red:#b8322a;--dim:#b3a181}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;color:#efe4cc;font-family:'LXGW WenKai TC','Noto Serif TC',serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:#070605 radial-gradient(130% 75% at 50% 0%,#2c2013 0%,#130e09 48%,#070605 100%) fixed}
+button{font-family:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3dca4;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.75}}
+#snd{position:fixed;top:10px;right:10px;z-index:20;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(217,178,106,.45);color:var(--gold2);font-size:19px;cursor:pointer;line-height:1}
+#stage{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:58px 18px 8px;min-height:calc(100vh - 150px)}
+.scene{display:none;text-align:center}
+.scene.on{display:block;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(46px,14vw,74px);letter-spacing:.14em;padding-left:.14em;margin:4px 0 6px;color:var(--gold2);text-shadow:0 0 26px rgba(217,178,106,.5)}
+h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--gold2);letter-spacing:.1em;margin:6px 0 18px}
+.sub{color:var(--gold);letter-spacing:.6em;padding-left:.6em;font-size:18px;margin:0 0 20px}
+.desc{color:#cbbd9f;line-height:1.85;font-size:16px;margin:0 auto 26px;max-width:21em}
+.btn{font-size:18px;font-weight:700;color:#1a120a;background:linear-gradient(#f2d690,#c6974a);border:0;border-radius:999px;padding:12px 28px;cursor:pointer;min-height:48px;box-shadow:0 6px 22px rgba(217,178,106,.25),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{background:rgba(0,0,0,.2);color:var(--gold2);border:1.5px solid rgba(217,178,106,.6);box-shadow:none}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,.cat:focus-visible,.shell:focus-visible,#snd:focus-visible{outline:3px solid rgba(243,220,164,.7);outline-offset:3px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* 開場 */
+.lampWrap{position:relative;width:170px;height:190px;margin:0 auto}
+.lampWrap .glow{position:absolute;left:50%;top:38%;width:300px;height:300px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,200,110,.38),rgba(255,180,80,.1) 40%,transparent 68%);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}}
+.lampWrap svg{position:relative}
+.flame{transform-origin:85px 92px;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{25%{transform:scale(.94,1.06) rotate(-2deg)}50%{transform:scale(1.04,.95)}75%{transform:scale(.97,1.04) rotate(2deg)}}
+/* 選類別 */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
+.cat{display:flex;flex-direction:column;gap:4px;align-items:center;padding:14px 8px;border-radius:14px;cursor:pointer;background:rgba(0,0,0,.3);border:1.5px solid rgba(217,178,106,.4);color:var(--gold2)}
+.cat b{font-size:20px;letter-spacing:.12em;font-family:'Noto Serif TC',serif;font-weight:900}
+.cat small{font-size:13px;color:var(--dim)}
+.cat:last-child{grid-column:1 / -1}
+.cat[aria-pressed="true"]{background:linear-gradient(#f2d690,#c6974a);color:#1a120a;border-color:transparent}
+.cat[aria-pressed="true"] small{color:#4a3618}
+.think{margin:24px auto 0;max-width:420px;padding:18px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(217,178,106,.25);animation:fade .4s}
+.think p{margin:0 0 14px;line-height:1.8;color:#e6d8bb;font-size:16px}
+.think .old{font-size:13px;color:var(--dim);margin:12px 0 0}
+/* 搖卦 */
+.step{font-family:'Noto Serif TC',serif;font-weight:900;color:var(--gold2);font-size:22px;letter-spacing:.12em;margin:0 0 14px}
+.shakeArea{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.shellCol{flex:0 1 190px;min-width:0}
+.shell{display:block;width:100%;max-width:190px;margin:0 auto;padding:0;background:none;border:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.shell svg{display:block;width:100%;height:auto;pointer-events:none}
+.shell.shaking{cursor:grabbing}
+.shell.shaking svg{animation:shk .13s infinite}
+@keyframes shk{0%,100%{transform:none}25%{transform:translate(-6px,3px) rotate(-6deg)}50%{transform:translate(5px,-4px) rotate(5deg)}75%{transform:translate(-3px,-2px) rotate(-3deg)}}
+.shell.pour svg{animation:pour .45s}
+@keyframes pour{50%{transform:rotate(28deg) translateY(10px)}}
+.coins{display:flex;gap:6px;justify-content:center;height:58px;margin-top:8px}
+.coin{width:52px;height:52px;animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{transform:translateY(-70px) rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.yaoName{min-height:24px;margin:6px 0 0;color:var(--gold2);font-size:15px}
+.hexCol{flex:none}
+.hexB{display:flex;flex-direction:column-reverse;gap:10px;width:120px;padding:12px 10px;border:1px solid rgba(217,178,106,.3);border-radius:10px;background:rgba(0,0,0,.3)}
+.hexCap{font-size:12px;color:var(--dim);margin:6px 0 0}
+.hl{display:flex;align-items:center;gap:6px;height:16px}
+.bar{flex:none;width:62px;height:12px;display:flex;justify-content:space-between}
+.bar span{background:var(--gold);border-radius:2px;height:100%}
+.bar.yang span{width:100%}
+.bar.yin span{width:42%}
+.bar.empty{border:1px dashed rgba(217,178,106,.3);border-radius:2px}
+.hl em{font-style:normal;font-size:12px;color:var(--gold2);white-space:nowrap}
+.hl.new .bar{animation:grow .5s}
+@keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+.tip{color:#cbbd9f;font-size:15px;line-height:1.7;margin:16px auto 0;max-width:22em;min-height:52px}
+/* 翻書 */
+.bookStage{height:340px;perspective:1100px;display:flex;align-items:center;justify-content:center}
+.book{position:relative;width:150px;height:210px;transform-style:preserve-3d;transition:transform .6s ease}
+.book.open{transform:translateX(-75px)}
+.book .base{position:absolute;inset:0;background:var(--paper);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.leaf,.cover{position:absolute;inset:0;transform-origin:right center;transition:transform .55s ease-in-out;border-radius:2px}
+.leaf{background:var(--paper) repeating-linear-gradient(90deg,transparent 0 13px,rgba(42,33,26,.16) 13px 15px) 12px 14px/124px 182px no-repeat;border-left:1px solid #d8ccb0}
+.cover{background:linear-gradient(135deg,#27304a,#161b2b);border:2px solid #3b4664;z-index:10}
+.cover .slip{position:absolute;top:14px;left:14px;writing-mode:vertical-rl;background:#efe6cf;color:var(--ink);font-family:'Noto Serif TC',serif;font-weight:900;font-size:19px;padding:10px 4px;letter-spacing:.3em}
+.flipped{transform:rotateY(180deg)}
+/* 卦頁 */
+.page{position:relative;text-align:left;color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:4px;padding:24px 50px 84px 22px;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:fade .7s both}
+.page::before{content:'';position:absolute;top:0;bottom:0;right:0;width:34px;background:linear-gradient(90deg,rgba(42,33,26,.04),rgba(42,33,26,.14));border-left:1px solid rgba(42,33,26,.15)}
+.page::after{content:'';position:absolute;top:10px;bottom:10px;right:15px;border-right:2px dashed rgba(42,33,26,.4)}
+.pgHead{display:flex;gap:18px;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(42,33,26,.25)}
+.hx{display:flex;flex-direction:column-reverse;gap:7px;flex:none}
+.hx .bar{width:64px;height:10px}
+.hx .bar span{background:var(--ink)}
+.full{margin:0 0 4px;color:#6b5a45;font-size:15px;letter-spacing:.16em;font-family:'Noto Serif TC',serif;font-weight:700}
+.gname{font-family:'Noto Serif TC',serif;font-weight:900;font-size:54px;margin:0;line-height:1.05;letter-spacing:.06em;color:var(--ink);text-shadow:none}
+.gno{margin:6px 0 0;color:#6b5a45;font-size:13px}
+.lab{display:inline-block;margin:16px 0 6px;font-size:13px;color:var(--red);border:1px solid var(--red);padding:1px 8px;border-radius:3px;letter-spacing:.2em}
+.ci{font-size:19px;line-height:1.75;margin:0;font-weight:700;letter-spacing:.05em}
+.zong,.catT{font-size:17px;line-height:1.85;margin:0}
+.yaos{font-size:12px;color:#8a775c;margin:18px 0 0;line-height:1.6}
+.stamp{position:absolute;right:52px;bottom:16px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#f6ecd8;border-radius:7px;font-family:'Noto Serif TC',serif;font-weight:900;font-size:46px;line-height:1;box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 6px #f6ecd8;opacity:0;transform:rotate(-8deg) scale(2.2);pointer-events:none}
+.stamp.two{writing-mode:vertical-rl;font-size:30px;letter-spacing:.06em}
+.stamp.in{animation:stampIn .35s forwards}
+@keyframes stampIn{0%{transform:rotate(-8deg) scale(2.2);opacity:0}70%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:.93}}
+.acts{margin-top:22px}
+/* 頁尾 */
+.foot{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 18px 34px;font-size:13px;color:#a8977a;text-align:center;line-height:1.9}
+.foot p{margin:0}
+.foot .disc{font-size:12px}
+.foot a{color:inherit;text-underline-offset:3px}
+.sig{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.sig img{opacity:.8}
+/* 分享卡視窗 */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(6,5,4,.96);display:flex;padding:16px;overflow-y:auto}
+.modal[hidden]{display:none}
+.mbox{margin:auto;width:min(420px,100%);text-align:center}
+.mbox img{display:block;width:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);background:#17110a;min-height:200px}
+.mbox p{margin:12px 0;font-size:14px;line-height:1.7;color:#cbbd9f}
+.mrow{margin-top:10px}
+.mrow .btn{font-size:16px;padding:10px 18px}
+.modal.full{background:#000;padding:0}
+.modal.full .mbox{width:auto;height:100%;display:flex;align-items:center;justify-content:center}
+.modal.full .mbox>*:not(img){display:none}
+.modal.full img{width:auto;max-width:100vw;max-height:100vh;max-height:100dvh;border-radius:0;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:40;background:rgba(20,15,10,.95);color:var(--gold2);border:1px solid rgba(217,178,106,.5);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<button id="snd" type="button" aria-label="關閉音效" aria-pressed="false">🔊</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f8e0a2"/><stop offset=".55" stop-color="#c99b4b"/><stop offset="1" stop-color="#7d5722"/></radialGradient>
+  <radialGradient id="cgb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9c983"/><stop offset=".55" stop-color="#ad8139"/><stop offset="1" stop-color="#6a481b"/></radialGradient>
+  <radialGradient id="sg" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#9c6a35"/><stop offset=".6" stop-color="#5e3a1a"/><stop offset="1" stop-color="#2e1c0c"/></radialGradient>
+  <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffc861"/><stop offset="1" stop-color="#e8722a"/></radialGradient>
+</defs></svg>
+
+<main id="stage">
+<section class="scene on" id="sIntro" aria-labelledby="ttl">
+  <div class="lampWrap" aria-hidden="true"><div class="glow"></div>
+    <svg viewBox="0 0 170 190" width="170" height="190">
+      <path class="flame" d="M85 40 C96 58 100 72 95 84 C92 92 78 92 75 84 C70 72 76 58 85 40 Z" fill="url(#fl)"/>
+      <path d="M85 66 C89 74 89 82 85 88 C81 82 81 74 85 66 Z" fill="#fffbe8" opacity=".85"/>
+      <rect x="83" y="86" width="4" height="10" fill="#2b1d10"/>
+      <path d="M38 96 Q85 88 132 96 Q128 124 85 128 Q42 124 38 96 Z" fill="#a8783a"/>
+      <path d="M38 96 Q85 104 132 96" fill="none" stroke="#f0cf86" stroke-width="2"/>
+      <path d="M52 108 Q85 114 118 108" fill="none" stroke="#6b4a1f" stroke-width="1.5"/>
+      <rect x="78" y="127" width="14" height="24" fill="#8a6230"/>
+      <path d="M56 160 Q85 146 114 160 L114 166 Q85 172 56 166 Z" fill="#a8783a"/>
+      <path d="M56 160 Q85 152 114 160" fill="none" stroke="#f0cf86" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <h1 id="ttl">來一卦吧</h1>
+  <p class="sub">心誠則靈</p>
+  <p class="desc">夜深了，燈還亮著。<br>默念一件放不下的事，搖動龜殼擲六次銅錢，<br>古書會翻到屬於你的那一卦。</p>
+  <button class="btn" id="start" type="button">開始卜卦</button>
+</section>
+
+<section class="scene" id="sAsk" aria-labelledby="askT">
+  <h2 id="askT">你想問哪一方面？</h2>
+  <div class="cats" id="cats" role="group" aria-label="問事類別"></div>
+  <div class="think" id="think" hidden>
+    <p id="thinkTxt">閉上眼，在心裡默念你的問題。</p>
+    <button class="btn" id="ready" type="button">想好了，開始搖卦</button>
+    <p class="old">古人說：一事一問，誠心問一次就好。</p>
+  </div>
+</section>
+
+<section class="scene" id="sShake" aria-labelledby="yaoN">
+  <p class="step" id="yaoN" aria-live="polite">第一爻 · 共六爻</p>
+  <div class="shakeArea">
+    <div class="shellCol">
+      <button class="shell" id="shell" type="button" aria-label="龜殼：按住搖動，放開倒出銅錢"></button>
+      <div class="coins" id="coins" aria-hidden="true"></div>
+      <p class="yaoName" id="yaoName" aria-live="polite"></p>
+    </div>
+    <div class="hexCol"><div class="hexB" id="hexB" aria-label="卦象"></div><p class="hexCap">卦象由下往上長</p></div>
+  </div>
+  <p class="tip" id="tip">按住龜殼搖一搖，放開倒出銅錢</p>
+</section>
+
+<section class="scene" id="sBook" aria-label="卦頁">
+  <div class="bookStage" id="bookStage" aria-hidden="true">
+    <div class="book" id="book"><div class="base"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="cover"><span class="slip">周易</span></div></div>
+  </div>
+  <article class="page" id="page" hidden>
+    <div class="pgHead">
+      <div class="hx" id="pHex" aria-hidden="true"></div>
+      <div><p class="full" id="pFull"></p><h2 class="gname" id="pName"></h2><p class="gno" id="pNo"></p></div>
+    </div>
+    <span class="lab" id="pLab1">卦辭</span>
+    <p class="ci" id="pCi"></p>
+    <span class="lab" id="pLab2">白話總斷</span>
+    <p class="zong" id="pZong"></p>
+    <span class="lab" id="pLab3"></span>
+    <p class="catT" id="pCat"></p>
+    <p class="yaos" id="pYaos"></p>
+    <div class="stamp" id="stamp" aria-hidden="true">斷</div>
+  </article>
+  <div class="row acts" id="acts" hidden><button class="btn" id="cardBtn" type="button">產生分享卡</button><button class="btn ghost" id="again" type="button">再卜一卦</button></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="disc">僅供娛樂參考</p>
+  <p class="disc">卦辭出自《周易》</p>
+  <p><a href="https://github.com/jjss-c/ask-the-shell" target="_blank" rel="noopener">製作過程與原始碼：GitHub</a></p>
+  <p><span class="sig"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAA0CAYAAADMk7uRAAAQq0lEQVR42s1ae5QkZXW/96vq7nnvLMvuzr4fKGR3eeqCIM+R+MIc1BhWlIOeIOYgcqJEozHgGYweSZBExAcq+ADlGGZR4gsTwQwRMAuZAEtmHzPTVT3dMz2zs9PTVV311aO7q75f/uju3d5xHvsw56TO6XP6dFXd777v797bRKd4ARAAdADi5Gn0CQB6f3+/dqLv8qkwTrSbmXfFjd+kzPToLC6C4osBtYMIawG0ARQxU5WIHCZRIsEzxDzKwMsRpf6ns7Nneg5tjZnj/xMBADDRbtFg3PcnNgii6wi4IZHQX6eUomo1GgbUiwr0siCVJuLD5bgaMgtNZ7FCCPEaZj6XWZzNzGuIyIZSA0qIx9vbN7xw9Kx+rVlBpyxAs2Zc1zhXg3Y7Md+YSiW1SrX6CyY8WI6857u6ttl06FCL31VZ1iZSLdKXbZzSk7qeDFKptkPM3VaDpusaq3Vo17IQHwSwDUx7mfiH+w4e/sHOnTurADRiVkyEkxagpnViZlZ+0diomD9NTB8iJp/AX6qCHugmIsniQl3nTUQamKmoCc2pqIqLioo0nboF8ems66ugxCoSBCjsTb04/DPu7Y2IiJzCyHahJ64VQlzJjFYF3NfeteVfGjwwM05YAKBPMH9OERHJonkjCXyOiHoAunfYsD5/9mtXb44p/nOhcVIpfg4i3tPRseXQUpasyOkd0NS1BFyqgD2tbuFeXnO+V7NKehXF2ps0QR+PlXq1Y9nWW5hZLSTEEoFKhHy+zSkaX3YtQ0rbfDqwxrbkcrlWvzT2gF/K9PtO9vK5Fqtnp7kfDTg200iZ6Qm9yW+V/amRsj/9geZ7Q0NDSVnKfNO1jD2Wlelu8objZ75UmljhFo0npG1K1zK/QEQUevl3+m7O8ErmXzY/39/frx3vATUhB/Sjgoz9STmYLlbDmf8oFUYuBvJtbjH9EAB2S8ZfubY5WCrtX1FXxOJnoK9PEBHZ9qvLpW0+5VpmWTrGzUREgRy/N/TzBc/Ovr7hDqdWA8AYHEwQERXzQxvL/uQ44hk4RWMQkHBt4x4iInc2fb1tD29d0gp182sAEp6T+TfXNsuubV5X0/zEw6GXl15hZH3t2drBf4gLgE5ENJP977WhzGWBAsreeORa5jiQbzsBQjWzurb5YChzkWuP7iIi8krZbyMuYnZq347mA/+QV4OmPXNgZ9nPB56Tib1SJnYKw9vqStWWzPNERG7RuEHahu8UjY8QEZVmhz8JKNiHh68nIhocXFjzpwotGrSd2fSnoGagqlNoeMDAwIC+BKbpE543vl7aZt61jLsBCM9O7wQkpGX881KaP+4MsWRwQwOgS8sYAvxqIw7mO7tZS8z8OYVK9R8ADOmsP0RExJr2cCX0PUqIj/fVglstpABmhlMY2R7H8mu+Y17RnM2OG5wxg+gZZuYIoLuJWnUmuqh2d/f8NaCR/kqFkYulZY54lvGeuhlvAQCnONLXHB8LaI1dN71KlswsAEg7/elTiRUAPDAwoAfe2N2OVcuACyrjiO/bxo9d2/i2N3NgLZBp8Z2xQ6E34TrO5Moak31iscCXxdEP1Jn/KYBkzS0XrvZH42VAP2n3a0jlOJlt0jL2ec7Ye4iI/NLYjUAEpzj6vWYhF4IbtaJnnhX6h+8AMi2LxUSjUh9vVpxbvedNXa5t3CMt4zHXze4gInIt43koCXvWfGsjsE4cdi/+e1lOXFDx858JvPxtudzvWk8mEQgiigEIAl0O0G87Ypr0i8bGRCp5seccsiH4hTqAUosRqgc4LYYcG8xlMpmW0Jt6mDRtTxxF2xO6eO9pnau/Vw9UsViczXu46xrnuLbxkrTNtxARyZL5QaAMaZtPN7vIUvXDyR88XR7ev2YhTTbcRtrpJwAPrjV2NRGRNXVwi2sZ40fAYz1ugH5tbuKY6w2CiEjE4lIiygmhPCIiBr+RSCcF7K89dtciWhlMMHNcKOxdn+rufImSLXump4c65gpRb4aUnB19W/uyze+SVv6hzuWbfwNA01LJDzDzcB0ya0Q1QZh3xcy1XgEoLgOsbmYGM8cN2joRkYI6l5mNiqIqEREI24kiYqKxhdJ1Pe/HRFR1isZlyVRydyKZ6KlWy26bitqYWc6xggAA1zLeQqQpoSX21zUJFnhe59SP6sEKZlZERKGcvAZCvYWB1b5rh5rQg9Cb0KOo8hwzPwKA9XrxWE+gZ/UEl+vaWkNUUQyerZ39zFEffuYZjXt7o5oWBloq4ba/I6j3xar6lcCXdwDwOnraSvO0otWa+2TOICqziuNLmPnLALTO7jOebn4+kPmbhdDeB9BhQeqJiNRzbZ1bppgZnpddC+BuaZmrmPleQUSkFDqIyE5AjwHoTNxJpAsQqgB4dHSdVmcC3NsbYXAwEbgTH60E219RoG1VVbkorMQ/auvq7iDiceYzyw3tA9CZOcbUK+2ek3kkkdIv8J0p0lOpa93Z0R1CiCNNu+fl3xnKyd8x85sZ6lMt7T3vS7Wt729v3zTJzOjv79fa2zdNkqJ/JMalREQ6iNgTrGKlKqocqmTHqEast8SxP8WCZ+vZpHxkbEKpm8tCXC+Ip1RcubW1c8O/19HrLqIOIrIO1tjZl2A+u0JEUSBzbw1ZfJXj6BdFu7yzPUWvtHWdtsarVh8E8EbXzZ2T1PQvAtwJRHe2dtRoNgWrYmbs2rWr7vujw0TtNxAR6UwECVIaCQXBOtHWSBdjb9D1FQdrRPJtZT96Mwn9/YLE+SDay1C3JtvW/rZ+SOquu+6qMtGZtZDCS3VrVUZGnkxtXHf+10G4jFT00bauzU/VhM18Iqr4308kEpeE3vjTUKpbgR5sbV/zrSbGMd9sqFmhR/tS2/yJLJo3enbuIiKiQmF4XVQ+9OFAZn9c9sYPlP2J/wz9iTt839w0BwaIhpZkKfMYECCop2LfyV4WePmDoZd/OJ8fbGsIe8RdbHN/VJlGKLNo6rS046/QTVkIRLMQqp1UNUVElNL0W4i0K4j58XIcf7ara/P+OTn/SKYAiAGwV8qcXQlmq3bgPO/L7N8Kod+mYnystXP97tpzQ0lmLgdWZjMS2nc0TewLPW9la+ey5bGPCwBkayi0Nz5+1FqvA0yUI6JlRCwAcOfyMz6rp1Ze+fNf7vlGV9fm/Y0GvF5h4wbzfX19gpkgpbkKwFmVSnlyWXv3bkHindL3LmrrXL+7/p7GfHZF2pm3kc7PQuHxVOv664hpr9A6NSi1o+YuV51cE+FY6XdLy7gvcMeuBpAI7OwZocw9G8qs6xRGtjfy/nwVGIBw7ewfV8NJVMNJeLb50JH7AwNHOjPfMa+QtlH0SuYbGi4orcxjQFU5VvpTJwu9BRGRlky8oIh6oiiiwMqsbSEqxnF8Yap9RYemJ3trXka/J8Do6KjOzAqq8gY9tZoqYflL7d1bb24Ixr29Ed11Fw0NDSVVTA+xEB9qX7b1hXx+sI2ZlUJ0JlHAuiYa81AsMr3W5gWFjRuenfm+Y6X/1HfSlxIRSSv9Q8BXrpV+fr5mojEKcRzjskqQP1QODinPNi4EIFDvXRvj8sDNXOXaxkt1OgkiImtm39WAB7c4+l91NxMn06YeeUmR+jUTXxBFQgOGkgr8zWrZ5kSq9RKnaF5xFKfUGm/eubPq2+YunbWfqjhaVQncYhDFw8ys6Kqr4mOZUDGDN9jZV5czc9V3s9e1d6z4VbXs5RHrNzbwznzMMzNmZ0c3hOHUO4CRI1nMcUZWHvNgLpdrdSzjR66b6fVs4yIiIqeYHqihxvQzR1NnTfOebdwmbeOAa2euLwczFWmbT81rKUD09fUJ1848XC1PjnilsVfLft4Pg8lHZyde3LBQq3h0PJlpkbZxECihVDLPAsDubPpsaWVu+j04LC3zw45tfMYvGpdnMpkWzzYuDL3xKI4K8OzMLY2D3FLm47KUyZdKEyukZdxUayPNJXtg183uqFSmL3Wcg6fPhdgLzqeKIx8DFKRlPNZwJ6+Uud2zMx85xr1q0g4lpWU86jvmla6V6a1ZYfQeoIKSZdxUL0B/4drmuJzO9NTuG7+BKsGzjQsbGH6xtrNZac1N0Dy9MtcHv4XQnwpKJeNMAOwVhtdJ2/xNo3c5+lI94Fwr/SbXMh5wisbl9YmY7tn1AVdx9FppGTN+0dhIRDQ9PdQTyKzvWukJYCi5VNA1VW9eYi6kNxACoFAqHLz9CGqwzAdc23yyQWvezsorZT7v2catrpW+2nEmV9andedK27SlNfq6BjOOZbwHqMK1zQeXnJwd91CrFmPSTt9Z6x/SjzTulw4PX+NahnJd45zmLHeUQK1gacBgQtrmD9yi8f5i0dxk20OnSdvMu3bm+tpBtWzgzKZ/CISQs+lr6pBCO8VtZ12B5scAhUCOP9pQSiH38rrQG4+kZX5y0SlJw7xSZnpkKf32utl+LUvG/c3MF4vGMt/JlDzbPAzk25pmonwyK9ajzcz4vUAIzxn/UqM3npk50BnKiQnPyT5ywhXbsdO3SNt8lYhoauqV9oaQnpN5N1CFaxnfWABiaPP4Ozdtb45Zhkgrc0E5mH6hEs5MeaXstY3fLevl7rI/ORp6E79quOlxLTgAaFKOrZGWcTgsmWcFQXarLKXf7hWG19WCffTntaFv5nzXNVZXg/xLgZe7tVAY6ToRC0g5cUHoT32z7E8fLHtTX5iZea7ziPIKw9vKwaF8ICd+0pydllzyNdaprmU8AmKna/nW26Rt3ktMKVLRd0WKC4I6zbgi97d3v+a82dnRDZ1trV8A8A4igorVs8T8ZFxVL7V3J8dpPJL7HCdeu7a1tYVomd6S2KzArxdCfx2IW6Ho2bBa+UF398ZiU1/8YaHp96s4+nprx7pP1jMO5s6b9Pm3khwHdnZrhOhqiOS59Zf/2itl7oyYXRHihs7lq3W37H2ViGjFiteOE9EHgUxLFOqXKCGuVHH8ZqHzuwJZqaKb7M3L2nyhiQqDK0oJh4UaU1V8saVrzYFjLWKelxDt9xHTOVHVf39715Yn6rVFHdeGsikH/5Nnm987Op9sNOmFLl+OFwMnO53PD7YVCiNdXmFk/SJgTM/lcq1ArnUx3/WdsUvLwcQT5WCqHHqTj5Ym9q9YbCK+1IKBpWXuda1MLwCuj9/1WuUdvhMAHDt9CzDTGbi5v3dLmdsdy/gzvzT2Rvj5jZlMbbi7lKLKcuL8UGbvCLzcwWqYR8XPP1UqjFw8ty4tdunzoT/PG18PotaOKBxkZgwMDDATxcXJfZta2k77G1/mhjuXnfEdokNJJp5KJFtfTwrnESI/hPLWrE4WK8F4EYCMojggQgxQFxOdBvAWIWhH4GTPT7WmTq9W1QwzP172y+/tOG3r3ibG1fH84UOfZ3MPVMJVzFqVTv8jr9EDEzNSpex3E4mW9sCzb2LmKoCopZO/gsHBRLC950JdaOfFKt6MONoWEa0koIdAXSBa3ZJqaQ/DclUTPA1BBwSJ++Mofvpnv9zz4q5dtT90NNzweP+psuB+2PeNja5l5EeefDJ11EezXwOA0uyBTzSbdz4zA9DhTK4MgqnNgZ3d6hfNTZDTPQBaF94BnPyued4JsmsZewKZe7w0m77Gl9kBIIBTNO9cCPPUcvQSy4hjC51emz6f+mJwvtLOxaKxsexP/KLsTY6U/Yl/dYrG5SeytAPAfbWCWPvUvv9hmT1x4fo1+n92/S+n6Pu/mj9VAQAAAABJRU5ErkJggg==" alt="jjss_c 的 logo" width="22" height="24"><span id="ver">v1</span> · made by jjss_c</span></p>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-label="分享卡">
+  <div class="mbox">
+    <img id="cardImg" alt="你的卦象分享卡">
+    <p class="mnote" id="mnote"></p>
+    <div class="row mrow"><button class="btn" id="mshare" type="button" hidden>分享圖片</button><button class="btn ghost" id="mlink" type="button">分享遊戲連結</button></div>
+    <div class="row mrow"><button class="btn" id="mfull" type="button">全螢幕（方便截圖）</button><button class="btn ghost" id="mclose" type="button">關閉</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = () => { try{ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }catch(e){ return Math.random(); } };
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+
+/* ========== 內容資料 ========== */
+const GAME_URL = 'https://jjss-c.github.io/ask-the-shell/';
+const SIG = new Image(); SIG.src = 'data:image/png;base64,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';
+
+/* 五個問事類別 */
+const CATS = [
+  {k:'career', n:'事業學業', d:'工作、考試、升學'},
+  {k:'love',   n:'感情人際', d:'戀愛、家人、朋友'},
+  {k:'money',  n:'財運',     d:'收入、投資、花錢'},
+  {k:'health', n:'健康',     d:'身體、作息、心情'},
+  {k:'all',    n:'綜合',     d:'整體運勢、說不上來的事'},
+];
+/* 八卦：三爻由下往上（1 陽、0 陰）與代表的自然現象 */
+const TRI = {'乾':'111','兌':'110','離':'101','震':'100','巽':'011','坎':'010','艮':'001','坤':'000'};
+const IMG = {'乾':'天','兌':'澤','離':'火','震':'雷','巽':'風','坎':'水','艮':'山','坤':'地'};
+/* 擲三枚銅錢：背（無字）算 3、字算 2，加總 6～9 */
+const YAO = {6:'老陰', 7:'少陽', 8:'少陰', 9:'老陽'};
+
+/* 64 卦，照通行本《周易》順序。
+   [上卦下卦, 卦名, 卦辭（《周易》經文）, 白話總斷, 事業學業, 感情人際, 財運, 健康, 綜合]
+   卦辭以外的白話都是本遊戲自己寫的，不是出自《易經》。 */
+const GUA_RAW = [
+['乾乾','乾','元亨利貞。',
+ '六爻全陽，氣勢正旺。這是開創的時刻，放手去做，但記得剛極易折。',
+ '適合主動出擊、扛起主導權；把目標說出口，貴人會看見你。',
+ '你的熱情很亮，但別只顧著帶頭，也留點位置聽對方說。',
+ '正財穩健，適合照計畫投入；越有紀律，累積越快。',
+ '精神旺盛，但別仗著體力熬夜，動靜要平衡。',
+ '時機在你手上，大膽開始，同時保持謙虛，才走得長遠。'],
+['坤坤','坤','元亨，利牝馬之貞。君子有攸往，先迷後得主，利。西南得朋，東北喪朋。安貞吉。',
+ '大地承載萬物。此時不宜搶先，順勢配合、穩穩累積，後面自有收穫。',
+ '先當最可靠的那個人，跟對方向、做好細節，機會會找上門。',
+ '包容與陪伴是你最大的魅力，用耐心經營，關係會越來越厚實。',
+ '適合守成和存錢，不追高、不冒進，慢慢堆出底氣。',
+ '規律作息就是最好的保養，吃好睡好，身體自然穩。',
+ '一開始摸不著方向沒關係，跟著可靠的人走，路會越來越清楚。'],
+['坎震','屯','元亨利貞，勿用有攸往，利建侯。',
+ '萬事起頭難，像嫩芽剛破土。眼前雖亂，生機已經在了，先打好基礎。',
+ '新計畫剛起步，卡關是正常的；找幫手、分工合作，別一個人硬撐。',
+ '關係還在萌芽，別急著要結果，多花點時間互相了解。',
+ '起頭要花錢、還看不到回報，先控制支出，撐過這段就好。',
+ '剛換環境或作息容易累，給自己一段適應期。',
+ '現在不是衝刺的時候，先把陣腳站穩，一步一步來。'],
+['艮坎','蒙','亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。',
+ '像蒙著一層霧，看不清全貌。虛心請教、認真學習，霧會慢慢散開。',
+ '不懂就直接問，找對老師或前輩，比自己摸索快很多。',
+ '你可能還沒搞懂對方真正的想法，先聽、先觀察，別自己腦補。',
+ '不熟的投資先別碰，多做功課再出手。',
+ '多留意身體的小訊號，有疑問就請教專業的人。',
+ '承認自己不知道，是開始知道的第一步。'],
+['坎乾','需','有孚，光亨，貞吉。利涉大川。',
+ '雲在天上，雨還沒落。時機未到，耐心等待、備好糧草，該來的會來。',
+ '結果還在路上，先把手邊的事做好，別因為焦急亂換跑道。',
+ '對方需要時間，你也是；不催、不逼，給彼此一點空間。',
+ '錢會來，但不是今天；先別預支，穩住現金。',
+ '好好吃飯、好好休息，把元氣養足，就是現在最重要的事。',
+ '等待不是空等，是一邊準備一邊等。'],
+['乾坎','訟','有孚，窒。惕中吉，終凶。利見大人，不利涉大川。',
+ '意見相左，容易起爭執。爭到底未必有好處，找人公正調解，見好就收。',
+ '和同事或合作對象有摩擦，先把事實講清楚，不要硬碰硬。',
+ '吵架時別只想贏，先停下來；誰對誰錯，沒有這段關係重要。',
+ '小心合約和借貸糾紛，白紙黑字寫清楚，先別做冒險的大決定。',
+ '情緒緊繃會累積壓力，找個出口讓心放鬆。',
+ '退一步不是認輸，是替自己留餘地。'],
+['坤坎','師','貞，丈人吉，无咎。',
+ '帶兵出征，靠的是紀律和可靠的領頭人。目標明確、方法正當，就能成事。',
+ '適合帶團隊或執行大計畫，分工清楚、賞罰分明，戰力最強。',
+ '關係需要共同目標，一起規劃一件事，會更有向心力。',
+ '照計畫理財、嚴守紀律，別被一時的消息帶著走。',
+ '替自己訂個規律的運動計畫，堅持下去就有成果。',
+ '有章法、有人領頭，再難的事也能一步步拿下。'],
+['坎坤','比','吉。原筮元永貞，无咎。不寧方來，後夫凶。',
+ '水在地上，彼此親近。現在適合靠攏、結盟，跟對的人站在一起。',
+ '主動接觸合作對象，團體的力量大過單打獨鬥；別拖到最後才加入。',
+ '人緣好，適合拉近距離；想靠近誰，現在就是好時機。',
+ '合夥或一起出資的機會不錯，但要選值得信任的夥伴。',
+ '找朋友一起運動或散步，比一個人更容易持續。',
+ '誠心待人，人也誠心待你；猶豫太久，位置就被別人坐走了。'],
+['巽乾','小畜','亨。密雲不雨，自我西郊。',
+ '烏雲密布卻還沒下雨，力量正在一點一點累積。先別大動作，繼續蓄力。',
+ '進度有點卡，不是你不行，是時候未到；先把細節磨好。',
+ '有些話還沒說開，先用小小的關心累積信任。',
+ '小錢慢慢存，大錢還沒來，別因為心急去冒險。',
+ '小毛病別拖，調整好日常小習慣，就能少很多麻煩。',
+ '雨會下的，先把水桶準備好。'],
+['乾兌','履','履虎尾，不咥人，亨。',
+ '踩到老虎尾巴，老虎卻沒咬人。處境有點險，但守禮、謹慎，就能過關。',
+ '面對難搞的主管或客戶，態度有禮、做事到位，風險自然降低。',
+ '對方可能有點敏感，說話多留一分心，關係就能平穩前進。',
+ '像走鋼索的投資先收手，按部就班才安全。',
+ '走路、運動小心扭傷跌倒，別逞強。',
+ '小心不是膽小，是讓你一路平安走到終點的本事。'],
+['坤乾','泰','小往大來，吉亨。',
+ '天地交融，上下相通，一切順暢。好運當頭，好好把握。',
+ '溝通順、合作好，是推動計畫的大好時機，該提的案現在提。',
+ '互動自然又甜，適合更進一步，或把關係定下來。',
+ '財氣通暢，付出有回報；記得趁好的時候多存一點。',
+ '身心狀態不錯，維持現在的好習慣就對了。',
+ '順的時候更要用心，好運才會待久一點。'],
+['乾坤','否','否之匪人，不利君子貞，大往小來。',
+ '天地不相交，上下不通，事情卡住了。硬衝只會更累，先守住手上的，等風向變。',
+ '說了沒人聽、做了沒人看，先低調累積實力，別在這時候翻臉走人。',
+ '彼此有隔閡，話說不進去；先顧好自己，給關係一段冷靜期。',
+ '不適合大筆投入，保守為上，守住本錢就是贏。',
+ '心情悶會拖累身體，找人聊聊、出門走走，把氣順開。',
+ '否極泰來，壞運也有盡頭；現在要做的是撐住、別亂。'],
+['乾離','同人','同人于野，亨。利涉大川，利君子貞。',
+ '在開闊的地方與人同心，志同道合，事情好辦。打開心胸，廣結善緣。',
+ '適合跨部門、跨圈子合作，找到理念相同的人，一起把事做大。',
+ '朋友圈會帶來好緣分；真誠、坦蕩的態度最吸引人。',
+ '合作分利有機會，但帳要算清楚，好朋友更要明算帳。',
+ '參加團體活動、有伴一起動，身心都開朗。',
+ '心胸放寬，路就變寬。'],
+['離乾','大有','元亨。',
+ '太陽高掛天上，萬物都被照亮。收穫豐盛、運勢大好，但記得分享。',
+ '成果看得見、也被看見，適合爭取更大的舞台。',
+ '你現在很有魅力，大方表達心意，對方收得到。',
+ '財運旺，有進帳的機會；別炫富，留一點給需要的人。',
+ '精神好，但容易吃太多，少吃一口更舒服。',
+ '擁有很多的時候，謙虛和分享會讓好運加倍。'],
+['坤艮','謙','亨，君子有終。',
+ '高山藏在地底下，有實力卻不張揚。謙虛的人，最後總是走得最遠。',
+ '功勞多分給別人，自己默默做好，大家都會記得你。',
+ '放下面子、先低頭一點，關係反而更緊密。',
+ '不比較、不炫耀，量入為出，財富會慢慢厚起來。',
+ '不用跟別人比體能，照自己的步調最好。',
+ '低調做事的人，結局都不會太差。'],
+['震坤','豫','利建侯行師。',
+ '春雷從地上響起，萬物歡欣。心情愉快、氣氛熱絡，適合號召大家一起行動。',
+ '很適合發起活動、提案、號召團隊，你的熱情會感染別人。',
+ '約會、聚會運好，開心的氣氛會讓感情升溫。',
+ '開心是好事，但別一高興就亂花錢。',
+ '心情好身體就好；玩樂之餘也要睡飽。',
+ '趁大家士氣高，把事情推動起來，但別樂過頭。'],
+['兌震','隨','元亨利貞，无咎。',
+ '隨順時勢，跟著對的方向走。不固執己見、懂得變通，反而能成。',
+ '這時候跟隨有經驗的人比自己帶頭好；適應新規則，會有好結果。',
+ '多配合對方的步調，不是委屈，而是一起前進。',
+ '順著大趨勢走，別逆勢操作。',
+ '跟著身體的節奏，累了就休息，不要硬撐。',
+ '變通是一種智慧，該放下的堅持就放下。'],
+['艮巽','蠱','元亨，利涉大川。先甲三日，後甲三日。',
+ '器皿裡生了蟲，是舊問題積壞了。現在正是整頓的時候，修好它就能重新出發。',
+ '拖很久的爛攤子，下定決心處理，收拾完會輕鬆很多。',
+ '舊的心結要說開，別再假裝沒事，清理過後關係會更好。',
+ '檢查舊帳、退掉不必要的訂閱和支出，把漏洞補起來。',
+ '拖延很久的壞習慣，從今天開始改一個就好。',
+ '改之前想清楚，改之後持續追蹤，舊問題才不會回來。'],
+['坤兌','臨','元亨利貞。至于八月有凶。',
+ '好運正在靠近，局面一天比一天好。把握這段上升期，主動一點。',
+ '適合爭取新職位、新機會，往前一步就是你的。',
+ '關係升溫中，主動關心，對方會有回應。',
+ '收入有成長的機會，但好景不常在，記得預留後路。',
+ '狀態漸入佳境，趁現在養成好習慣。',
+ '春天來了，但也要為秋天做準備。'],
+['巽坤','觀','盥而不薦，有孚顒若。',
+ '風吹過大地，看遍萬物。先別急著動，靜下來觀察局勢，看清楚再出手。',
+ '多看多聽，摸清楚規則和人際，再決定下一步。',
+ '先觀察對方說的和做的是否一致，答案會自己浮現。',
+ '先觀望，不急著進場，看懂了再說。',
+ '多觀察自己的作息和身體反應，找出讓你累的原因。',
+ '你在看別人的時候，別人也在看你；把自己的樣子站好。'],
+['離震','噬嗑','亨。利用獄。',
+ '嘴裡有東西卡著，咬斷它才能合上。有障礙就正面解決，該斷就斷。',
+ '有人或事卡住進度，直接處理、訂好規則，比拖著好。',
+ '有誤會就講清楚，別讓小事卡成大事。',
+ '欠款、帳務糾紛要果斷處理，越拖越麻煩。',
+ '細嚼慢嚥、好好吃飯，別邊忙邊吃。',
+ '卡住的東西不會自己消失，咬下去就通了。'],
+['艮離','賁','亨。小利有攸往。',
+ '山下有火，光彩照人。外在的修飾能替事情加分，但本質才是根本。',
+ '包裝和簡報很重要，適合展現作品；但內容要撐得起來。',
+ '打扮、製造小驚喜會加分，但真心更重要。',
+ '可以替自己添點美的小東西；大筆支出別只看外表。',
+ '好好打理自己，心情會跟著變好。',
+ '小事可以靠美感加分，大事還是要靠實力。'],
+['艮坤','剝','不利有攸往。',
+ '一層一層被剝落，局勢在走下坡。這時不宜前進，守住根本，等待轉機。',
+ '環境對你不利，先別冒進，保住位置和基本盤。',
+ '關係可能在消磨，先停止互相消耗，冷靜想想自己要什麼。',
+ '小心漏財，不借錢、不作保，守住存款。',
+ '身體在提醒你累了，減少消耗、多休息；不舒服就看醫生。',
+ '剝到最底，新的就要長出來了；守住種子，春天會來。'],
+['坤震','復','亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。',
+ '一陽回到地底，春天開始回來。低潮過去，事情正在慢慢好轉。',
+ '重新出發的好時機，回到正軌，很快就看得到起色。',
+ '舊朋友或舊緣分可能回來；也適合修復關係。',
+ '財運逐步回升，從小地方開始累積。',
+ '恢復元氣的時期，慢慢回到規律作息。',
+ '走錯路沒關係，回頭就是了。'],
+['乾震','无妄','元亨利貞。其匪正有眚，不利有攸往。',
+ '不妄想、不亂來，真誠做事就順；動歪腦筋反而會出事。',
+ '照規矩做，不要投機取巧，踏實就是最快的路。',
+ '真心最打動人，別玩心機或試探。',
+ '意外之財別強求，來路不正的錢不要碰。',
+ '照常規律生活，別聽來路不明的偏方亂試。',
+ '不做虧心事，運氣自然站在你這邊。'],
+['艮乾','大畜','利貞，不家食吉，利涉大川。',
+ '山中藏著天，積蓄了很大的能量。多學習、多累積，時候到了就能大展身手。',
+ '進修、充實自己的好時機，學到的東西很快就用得上。',
+ '培養共同興趣、一起成長，感情會更深厚。',
+ '適合長期儲蓄和穩健投資，累積的力量很驚人。',
+ '養精蓄銳，把體力和精神慢慢存起來。',
+ '現在存下的每一分努力，之後都會加倍回來。'],
+['艮震','頤','貞吉。觀頤，自求口實。',
+ '張開的嘴，講的是「養」。吃什麼、說什麼、餵養什麼，決定你會變成什麼樣子。',
+ '好好照顧自己的能力和團隊，靠自己的本事吃飯最穩。',
+ '說話留口德，好話會滋養關係，狠話會傷人。',
+ '靠自己雙手賺的最實在，別指望別人給。',
+ '吃得清淡、吃得規律，比什麼補品都有用。',
+ '先把自己餵好，才有力氣照顧別人。'],
+['兌巽','大過','棟橈，利有攸往，亨。',
+ '屋梁被壓彎了，負擔太重。這是非常時期，要有非常做法，但別讓自己垮掉。',
+ '責任太重，該分攤就分攤，該求救就求救。',
+ '一方付出太多會失衡，把重量分給兩個人一起扛。',
+ '槓桿或負債太高要注意，先減輕壓力。',
+ '別再硬撐，過勞是警訊；好好休息，不舒服就看醫生。',
+ '撐不住的時候換個方法，不是放棄，是聰明。'],
+['坎坎','坎','習坎，有孚，維心亨，行有尚。',
+ '一重險接著一重險，像水流過深谷。保持信心、心志不亂，就能穿過去。',
+ '困難接連而來，但每過一關都是經驗，專心處理眼前這一關就好。',
+ '有不安和猜疑，坦白溝通，信任是渡過難關的船。',
+ '風險高，保守為主，不碰看不懂的東西。',
+ '心累會影響身體，睡好、放鬆，別讓煩惱一直在腦中打轉。',
+ '水不會停在坑裡，它會流過去；你也是。'],
+['離離','離','利貞，亨。畜牝牛，吉。',
+ '火要附著在木頭上才能燃燒。找到可以依靠的正道，你就會發光。',
+ '很適合展現才華、增加曝光，但要附著在對的平台和團隊上。',
+ '熱情明亮，但別燒得太猛；溫柔的光比大火持久。',
+ '財運有光，但來得快去得也快，適度就好。',
+ '容易心浮氣躁，多喝水、早點睡。',
+ '找對依靠，你的光就能照亮全場。'],
+['兌艮','咸','亨，利貞，取女吉。',
+ '少男少女相互感應，心意相通。真誠的感應最動人，適合交流和結緣。',
+ '好的互動帶來好機會，用心經營人際，比硬推更有效。',
+ '桃花好、心動指數高，有感覺就讓對方知道。',
+ '人脈會帶來財路，誠信是關鍵。',
+ '身心是相通的，心情好，身體就輕。',
+ '用心去感受，比用腦去計算更準。'],
+['震巽','恆','亨，无咎，利貞，利有攸往。',
+ '雷和風常相伴，長久不變。堅持做對的事，時間會給你答案。',
+ '持之以恆，不要三分鐘熱度；穩定累積最有力量。',
+ '平淡中的堅持最可貴，長久的關係靠日常經營。',
+ '定期定額、長期持有，時間會站在你這邊。',
+ '運動和作息貴在持續，每天一點點就好。',
+ '不急，不停，就會到。'],
+['乾艮','遯','亨，小利貞。',
+ '天下有山，該退的時候就退。退不是逃，是保存實力、等待時機。',
+ '環境不利時，先離開是非、保留實力，別硬碰。',
+ '不對的人或場合，優雅地退開，不必糾纏。',
+ '見好就收，獲利先落袋，別戀戰。',
+ '遠離讓你耗損的環境，給自己一段休養期。',
+ '懂得退的人，才有機會再上場。'],
+['震乾','大壯','利貞。',
+ '雷在天上轟鳴，氣勢正盛。力量很大，更要用在正道上，別橫衝直撞。',
+ '衝勁十足，適合大展身手；但做決定前多想一秒。',
+ '熱情很足，但別太強勢，給對方說不的空間。',
+ '運勢旺，但別因為自信就加重押注。',
+ '體力好，但小心運動傷害，別逞強。',
+ '真正的強大，是有力量卻懂得收著用。'],
+['離坤','晉','康侯用錫馬蕃庶，晝日三接。',
+ '太陽從地面升起，步步高升。表現被看見，適合往前推進。',
+ '升遷、加薪、被賞識的好時機，大方展現成果。',
+ '關係穩定前進，適合見見家人朋友，正式一點。',
+ '收入有成長，努力會換到回報。',
+ '精神飽滿，白天多曬太陽、多活動。',
+ '太陽升起了，抬頭往前走。'],
+['坤離','明夷','利艱貞。',
+ '太陽沉入地底，光被遮住了。這時要收起鋒芒、保護自己，心裡的燈別熄。',
+ '環境不公或被打壓，先低調做事、保護自己，別在這時硬碰。',
+ '心裡受了傷，先照顧好自己，不必急著證明什麼。',
+ '低調理財，不露財、不冒險。',
+ '心情低落時多休息，跟信任的人說說話；需要時找專業的人幫忙。',
+ '天黑了，就點一盞自己的燈，等天亮。'],
+['巽離','家人','利女貞。',
+ '風從火出，一家和樂。各守其位、各盡其責，家裡和睦，外面的事也順。',
+ '團隊像家人一樣分工，先把內部整頓好，對外才有力。',
+ '家人和伴侶是你的後盾，多花時間陪伴。',
+ '家裡的錢要有規劃，大家把帳攤開說好。',
+ '回家吃飯、早點休息，家的節奏最養人。',
+ '先把自己家裡顧好，其他的自然順。'],
+['離兌','睽','小事吉。',
+ '火往上燒、水往下流，方向不同。大事難齊心，小事反而能成，求同存異。',
+ '意見分歧多，先從小地方合作，不必強求全部一致。',
+ '想法不同很正常，找到彼此的共通點就好。',
+ '小額、短期的事可以，大計畫先等等。',
+ '作息有點亂，先調回一兩個小習慣。',
+ '不一樣也沒關係，先把小事做成。'],
+['坎艮','蹇','利西南，不利東北；利見大人，貞吉。',
+ '前面有水、背後有山，寸步難行。別硬闖，回頭找幫手，繞路也是路。',
+ '遇到瓶頸，先停下來檢討，請教有經驗的人，換條路走。',
+ '關係碰到難關，先反省自己，再一起想辦法。',
+ '財務吃緊，先開源節流，別再加碼。',
+ '走路、行動小心，腳步放慢一點。',
+ '卡住的時候，往內看、向外求助，比原地掙扎有用。'],
+['震坎','解','利西南，无所往，其來復吉。有攸往，夙吉。',
+ '雷雨過後，冰雪消融。困難正在解開，趕快處理，別再拖延。',
+ '卡很久的問題有解了，把握時間收尾。',
+ '誤會冰釋，適合和好，或是放下。',
+ '債務或壓力有鬆動的跡象，趁機整理財務。',
+ '緊繃的身心可以放鬆了，好好睡一覺。',
+ '解開了就往前走，別回頭撿起已經放下的東西。'],
+['艮兌','損','有孚，元吉，无咎，可貞，利有攸往。曷之用？二簋可用享。',
+ '減少的時候。捨掉多餘的，留下真正重要的，反而有收穫。',
+ '刪掉不必要的工作和會議，專注在核心。',
+ '少一點要求，多一點付出，關係會更好。',
+ '先減支出，該省就省；捨得也是一種投資。',
+ '少吃一點、少熬一點，用減法讓身體輕鬆。',
+ '有捨才有得，簡單就是力量。'],
+['巽震','益','利有攸往，利涉大川。',
+ '風雷相助，好處增加。適合行動、做大事，也適合幫助別人。',
+ '大展身手的好時機，主動出擊，會有進展。',
+ '互相扶持、互相成就，關係會越來越好。',
+ '財運增長，有收益的機會；分一些出去，會回來更多。',
+ '多養成一個好習慣，效果會疊加起來。',
+ '好處要流動才會變多。'],
+['兌乾','夬','揚于王庭，孚號有厲，告自邑，不利即戎，利有攸往。',
+ '決斷的時刻到了。該說的說清楚，該斷的斷乾淨，但不要動粗。',
+ '果斷做決定，公開說明理由，事情就能推進。',
+ '拖泥帶水的關係，該講清楚了。',
+ '停損要果斷，不要心存僥倖。',
+ '下定決心戒掉一個壞習慣。',
+ '決定了就去做，但要用光明正大的方法。'],
+['乾巽','姤','女壯，勿用取女。',
+ '不期而遇。突然出現的人事物有吸引力，也有風險，別一下子就陷進去。',
+ '意外的機會出現，先查清楚再答應。',
+ '突然的心動要小心，先多認識，別太快投入。',
+ '天上掉下來的好康，先懷疑一下。',
+ '天氣變化大，注意保暖，作息別亂。',
+ '偶遇很美，但看清楚再走近。'],
+['兌坤','萃','亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。',
+ '澤水匯聚在地上，眾人聚集。適合聚會、集結資源，一起做大事。',
+ '集合團隊、整合資源的好時機，辦活動、開會都順。',
+ '聚會中容易遇到好緣分，多參加活動。',
+ '集資、合作有機會，但要有可靠的人帶頭。',
+ '人多熱鬧的時候注意休息，別玩太累。',
+ '人聚在一起就有力量，找到核心才不會散。'],
+['坤巽','升','元亨，用見大人，勿恤，南征吉。',
+ '樹苗從地裡往上長，一步一步升高。不用急，順勢往上就對了。',
+ '穩定上升期，持續努力，職位和能力都會提升。',
+ '關係穩穩升溫，順其自然就好。',
+ '收入逐漸增加，持續累積。',
+ '慢慢增加運動量，循序漸進。',
+ '別擔心，往前走就對了。'],
+['兌坎','困','亨，貞，大人吉，无咎，有言不信。',
+ '澤中沒有水，被困住了。說了也沒人信，這時少說多做、守住本心，困境會過去。',
+ '處境艱難、不被理解，別急著辯解，用成果說話。',
+ '覺得被困在關係裡，先好好照顧自己，再想下一步。',
+ '手頭緊，先顧必要開支，別借錢硬撐場面。',
+ '疲累、壓力大，多休息、找人說說話；不舒服就看醫生。',
+ '困住的是處境，不是你；守住心，就能等到出口。'],
+['坎巽','井','改邑不改井，无喪无得，往來井井。汔至，亦未繘井，羸其瓶，凶。',
+ '村子可以搬，井不會搬。穩定的資源和本事最可靠，好好經營它。',
+ '深耕專業、把基本功做紮實，你就是別人需要的那口井。',
+ '穩定、可靠、持續的關心，比轟轟烈烈更動人。',
+ '穩定的收入來源最重要，好好維護它。',
+ '多喝水、規律作息，最基本的照顧最有用。',
+ '井要常常打理，才會一直有清水。'],
+['兌離','革','巳日乃孚，元亨利貞，悔亡。',
+ '澤中有火，變革的時候到了。時機成熟就改，改得正當，大家會信服。',
+ '適合換跑道、改流程、推新制度，準備好就行動。',
+ '關係需要新的相處方式，一起改變會更好。',
+ '調整理財方式的好時機，舊方法該換了。',
+ '換一個新的生活習慣，身體會有感。',
+ '不改變就會被改變，主動一點。'],
+['離巽','鼎','元吉，亨。',
+ '鼎是煮食和祭祀的重器，象徵穩定和新氣象。去舊立新，成果可期。',
+ '剛接新位置、新角色，穩住步調，會做出成績。',
+ '關係穩定，可以一起建立新的生活。',
+ '財運穩健，適合有計畫地累積。',
+ '好好吃頓飯、營養均衡，比什麼都補。',
+ '鼎有三隻腳才站得穩：找到支撐你的三樣東西。'],
+['震震','震','亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。',
+ '雷聲接連轟響，讓人一驚。突發的事會來，但鎮定的人最後笑得出來。',
+ '突然的變動別慌，冷靜應對的人最後會被看見。',
+ '有點小風波，嚇一跳之後，反而更了解彼此。',
+ '市場有震盪，別跟著恐慌亂賣亂買。',
+ '受到驚嚇後，讓自己好好休息、深呼吸。',
+ '外面再吵，手上的東西要拿穩。'],
+['艮艮','艮','艮其背，不獲其身，行其庭，不見其人，无咎。',
+ '山與山相疊，靜止不動。該停就停，讓心安靜下來，不要妄動。',
+ '暫停一下、整理思緒，比盲目往前衝好。',
+ '不急著表態，先讓自己冷靜，看清自己的心意。',
+ '不動就是最好的動，先觀望。',
+ '好好休息，靜坐、放空都好。',
+ '停下來，才看得見自己。'],
+['巽艮','漸','女歸吉，利貞。',
+ '山上的樹慢慢長大。按部就班、循序漸進，好事就會到。',
+ '穩步前進，不要想一步登天，每一階都踩踏實。',
+ '慢慢來最好，感情有順序，一步一步走就對了。',
+ '慢慢累積，小額穩定投入。',
+ '調整身體要循序漸進，不要一次改太多。',
+ '慢就是快。'],
+['震兌','歸妹','征凶，无攸利。',
+ '位置不對、時機不對，急著行動會吃虧。先弄清楚自己的定位。',
+ '別為了趕快有結果，就接受不公平的條件。',
+ '衝動的決定容易後悔，名分和感受都要想清楚。',
+ '不要衝動消費或投資，先冷靜三天。',
+ '別亂試新花樣，照原本的規律來。',
+ '不急，先站對位置，再出發。'],
+['震離','豐','亨，王假之，勿憂，宜日中。',
+ '雷電齊到，盛大豐收。現在正是最旺的時候，像正午的太陽，好好把握。',
+ '成果豐碩、聲勢正旺，趁現在把重要的事做完。',
+ '熱鬧又滿足，好好享受，也記得照顧對方的感受。',
+ '收穫豐富，但盛極必衰，記得留一份給以後。',
+ '忙碌中別忘了休息，太滿會累。',
+ '趁陽光最好的時候，把事情做好。'],
+['離艮','旅','小亨，旅貞吉。',
+ '山上有火，像旅人在外。適合出門、換環境，但人在他鄉要謹慎守禮。',
+ '出差、外派、換環境有小收穫，低調做事比較順。',
+ '遠距或短暫的緣分，珍惜當下，但別太快承諾。',
+ '出門在外顧好荷包，小心花費。',
+ '旅途中注意作息和飲食，別太累。',
+ '在路上的人，行李越輕越好。'],
+['巽巽','巽','小亨，利有攸往，利見大人。',
+ '風無孔不入，柔順卻能深入。用溫和的方法，比硬推更有效。',
+ '委婉溝通、順著規則走，事情會慢慢推進。',
+ '溫柔的態度最打動人，多聽少說。',
+ '小額、穩健、分散，慢慢來。',
+ '呼吸新鮮空氣，多到戶外走走。',
+ '柔不是弱，是另一種力量。'],
+['兌兌','兌','亨，利貞。',
+ '兩片湖水相連，喜悅相通。開心交流、真誠表達，好事就會靠近。',
+ '適合溝通、談判、簡報，笑容是你的武器。',
+ '甜蜜愉快，多說好聽的話，對方會很開心。',
+ '心情好財運也好，但別因為開心就亂花。',
+ '多笑、多和朋友聊天，心情好就是最好的保養。',
+ '真心的笑容，會讓路變得好走。'],
+['巽坎','渙','亨。王假有廟，利涉大川，利貞。',
+ '風吹過水面，水波散開。散掉的是阻塞和隔閡，但也要小心人心渙散。',
+ '打破僵局的好時機，但團隊要重新凝聚。',
+ '心結可以化開，但別讓距離越拉越遠。',
+ '錢容易散出去，記帳、控管好。',
+ '適合放鬆、伸展，讓緊繃的地方鬆開。',
+ '散開之後，記得重新聚起來。'],
+['坎兌','節','亨。苦節不可貞。',
+ '水在湖裡，有節制才不會滿出來。適度的限制是好的，但太苦就撐不久。',
+ '設好界線和時程，不要什麼都接。',
+ '給彼此空間，有分寸的關心最舒服。',
+ '預算要有，但別省到委屈自己。',
+ '飲食、作息有節制，但不用太嚴苛。',
+ '剛剛好，就是最好。'],
+['巽兌','中孚','豚魚吉，利涉大川，利貞。',
+ '風吹在湖上，誠信感動萬物。心裡真誠，連最難打動的也會被打動。',
+ '誠信是你最大的資本，說到做到，大家就信你。',
+ '真心換真心，不用技巧，坦白就好。',
+ '守信的人財路長，合作講誠信會有好結果。',
+ '對自己誠實，身體累了就承認，好好休息。',
+ '心誠則靈。'],
+['震艮','小過','亨，利貞，可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。',
+ '飛鳥留下叫聲，不宜往高處飛。小事可以做，大事先別碰，放低姿態比較安全。',
+ '把細節做好就好，現在不是挑戰大案子的時候。',
+ '小小的關心比大動作有用，別貪心要太多。',
+ '小額可以，大筆的先別動。',
+ '小毛病留意一下，把生活細節顧好。',
+ '放低一點，就安全。'],
+['坎離','既濟','亨小，利貞，初吉終亂。',
+ '水在火上，事情已經完成。成功之後更要小心，別鬆懈，才守得住成果。',
+ '目標達成了，記得檢查細節、維持品質。',
+ '關係穩定，但別因此不再用心。',
+ '有成果了，守成比擴張重要。',
+ '狀況穩定，維持好習慣，別一放鬆就打回原形。',
+ '開心之後，記得把成果收好。'],
+['離坎','未濟','亨，小狐汔濟，濡其尾，无攸利。',
+ '火在水上，事情還沒完成。小狐狸快過河卻弄濕尾巴，最後一段最要小心。',
+ '接近完成但還沒完，別在最後一步出錯。',
+ '還在摸索中，結果未定，保持耐心。',
+ '還不是收割的時候，再等等。',
+ '正在調整中，給身體多一點時間。',
+ '還沒完成，代表還有可能，繼續走。'],
+];
+const GUA = GUA_RAW.map((g, i) => {
+  const up = g[0][0], lo = g[0][1];
+  return {no:i+1, up, lo, name:g[1], ci:g[2], zong:g[3],
+    cat:{career:g[4], love:g[5], money:g[6], health:g[7], all:g[8]},
+    lines: TRI[lo] + TRI[up],   /* 六爻由下往上，1 陽 0 陰 */
+    full: up === lo ? up + '為' + IMG[up] : IMG[up] + IMG[lo] + g[1]};
+});
+const BY_LINES = {}; GUA.forEach(g => BY_LINES[g.lines] = g);
+/* 彩蛋：同一類別再問，古書翻到蒙卦古訓 */
+const EGG = {ci:'初筮告，再三瀆，瀆則不告。', zong:'同一件事一直問，就不準了。', cat:'這件事古書已經回答過了。真的放不下，就換個方向問問看吧。'};
+
+/* ========== 小工具 ========== */
+const DIG = '零一二三四五六七八九';
+const cnum = n => n < 10 ? DIG[n] : n < 20 ? '十' + (n % 10 ? DIG[n % 10] : '') : DIG[Math.floor(n / 10)] + '十' + (n % 10 ? DIG[n % 10] : '');
+const catOf = k => CATS.find(c => c.k === k);
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function barHTML(yang){ return `<div class="bar ${yang ? 'yang' : 'yin'}">${yang ? '<span></span>' : '<span></span><span></span>'}</div>`; }
+
+/* 星空 */
+(() => { const s = $('#sky'); let h = ''; for(let i=0;i<70;i++) h += `<i style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;animation-delay:${(rnd()*3).toFixed(2)}s;opacity:${(rnd()*.6).toFixed(2)}"></i>`; s.innerHTML = h; })();
+
+/* ========== 音效（Web Audio 合成） ========== */
+let ac = null, noiseB = null, muted = false;
+try{ muted = localStorage.getItem('ats-mute') === '1'; }catch(e){}
+function au(){
+  if(muted) return null;
+  if(!ac){
+    const C = window.AudioContext || window.webkitAudioContext; if(!C) return null;
+    try{ ac = new C(); }catch(e){ return null; }
+    noiseB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseB.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2 - 1;
+  }
+  if(ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function env(g, t, a, peak, dur){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+function nz(t, dur, type, f, q, peak, a = .002, f2){
+  const s = ac.createBufferSource(); s.buffer = noiseB;
+  const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); if(f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = q;
+  const g = ac.createGain(); env(g, t, a, peak, dur);
+  s.connect(fl).connect(g).connect(ac.destination); s.start(t, Math.random()*.5); s.stop(t + dur + .05);
+}
+function tn(t, f, dur, peak, type = 'sine', a = .003, f2){
+  const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  const g = ac.createGain(); env(g, t, a, peak, dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  /* 銅錢在龜殼裡撞來撞去 */
+  rattle(){ if(!au()) return; const t = ac.currentTime; nz(t, .035, 'bandpass', 2600 + rnd()*2200, 5, .5); tn(t, 1700 + rnd()*1600, .06, .05, 'triangle'); if(rnd() < .5) nz(t, .06, 'lowpass', 500, 1, .25); },
+  /* 三枚銅錢落在桌上 */
+  coins(){ if(!au()) return; const t0 = ac.currentTime;
+    [0, .11, .2].forEach(d => { const f = 1900 + rnd()*600;
+      [[1, .1], [2.76, .045], [5.4, .02]].forEach(([m, p]) => { tn(t0 + d, f*m, .55, p); tn(t0 + d + .07, f*m, .25, p*.4); });
+      nz(t0 + d, .03, 'highpass', 3000, 1, .22); }); },
+  /* 翻書頁 */
+  flip(){ if(!au()) return; const t = ac.currentTime; nz(t, .3, 'bandpass', 700, .8, .4, .05, 3200); nz(t + .03, .2, 'highpass', 4000, .5, .08, .04); },
+  /* 蓋印章 */
+  stamp(){ if(!au()) return; const t = ac.currentTime; tn(t, 130, .22, .6, 'sine', .002, 45); nz(t, .12, 'lowpass', 380, 1, .5); },
+  /* 低沉的磬聲 */
+  bell(){ if(!au()) return; const t = ac.currentTime; [[392, .06], [392*2.7, .02], [392*5.1, .008]].forEach(([f, p]) => tn(t, f, 2.4, p, 'sine', .01)); },
+};
+function setMute(m){
+  muted = m; try{ localStorage.setItem('ats-mute', m ? '1' : '0'); }catch(e){}
+  $('#snd').textContent = m ? '🔇' : '🔊'; $('#snd').setAttribute('aria-pressed', String(m)); $('#snd').setAttribute('aria-label', m ? '開啟音效' : '關閉音效');
+  if(m && ac) ac.suspend(); if(!m) au();
+}
+setMute(muted);
+$('#snd').addEventListener('click', () => setMute(!muted));
+
+/* ========== 畫龜殼、銅錢 ========== */
+function shellSVG(){
+  const vx = [50, 106, 162].map(y => `M74 ${y-14} L100 ${y-28} L126 ${y-14} L126 ${y+14} L100 ${y+28} L74 ${y+14} Z`).join(' ');
+  const side = 'M74 36 L33 46 M74 64 L17 76 M74 120 L16 128 M74 148 L22 152 M74 176 L44 186 M126 36 L167 46 M126 64 L183 76 M126 120 L184 128 M126 148 L178 152 M126 176 L156 186 M33 46 L17 76 M16 128 L22 152';
+  let ticks = '';
+  for(let i=0;i<24;i++){ const a = i/24*Math.PI*2; ticks += `M${(100+76*Math.sin(a)).toFixed(1)} ${(105-86*Math.cos(a)).toFixed(1)} L${(100+86*Math.sin(a)).toFixed(1)} ${(105-96*Math.cos(a)).toFixed(1)} `; }
+  return `<svg viewBox="0 0 200 215" aria-hidden="true">
+    <ellipse cx="100" cy="206" rx="70" ry="7" fill="#000" opacity=".45"/>
+    <ellipse cx="100" cy="105" rx="86" ry="96" fill="url(#sg)" stroke="#1e1207" stroke-width="3"/>
+    <ellipse cx="100" cy="105" rx="76" ry="86" fill="none" stroke="#d9b26a" stroke-opacity=".55" stroke-width="2"/>
+    <path d="${ticks}" stroke="#d9b26a" stroke-opacity=".45" stroke-width="2"/>
+    <path d="${side}" stroke="#d9b26a" stroke-opacity=".5" stroke-width="2" fill="none"/>
+    <path d="${vx}" fill="rgba(0,0,0,.12)" stroke="#e6c27a" stroke-opacity=".7" stroke-width="2.4"/>
+    <ellipse cx="72" cy="58" rx="34" ry="20" fill="#fff" opacity=".1" transform="rotate(-25 72 58)"/>
+  </svg>`;
+}
+$('#shell').innerHTML = shellSVG();
+function coinSVG(back, i){
+  const t = (s, x, y) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="900" fill="#4a3110" font-family="'Noto Serif TC',serif">${s}</text>`;
+  const face = back
+    ? '<path d="M22 19 Q30 13 38 19" fill="none" stroke="#4a3110" stroke-width="2"/>'
+    : t('來', 30, 20) + t('卦', 30, 49) + t('通', 45, 34.5) + t('寶', 15, 34.5);
+  return `<svg class="coin" style="animation-delay:${i*90}ms" viewBox="0 0 60 60" role="img" aria-label="${back ? '背' : '字'}">
+    <circle cx="30" cy="30" r="28" fill="url(#${back ? 'cgb' : 'cg'})" stroke="#5c3f15" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="24" fill="none" stroke="#6b4a1c" stroke-width="1"/>
+    <rect x="24" y="24" width="12" height="12" fill="#130e09" stroke="#5c3f15" stroke-width="1.5"/>${face}</svg>`;
+}
+
+/* ========== 遊戲狀態 ========== */
+const st = {cat:null, yaos:[], asked:new Set(), busy:false, result:null};
+/* 擲一次三枚銅錢。force 只給自動測試用，可以指定要擲出哪一卦 */
+function cast(){
+  let coins;
+  const f = window.__ats.force;
+  if(f != null){ const yang = GUA[f].lines[st.yaos.length] === '1'; coins = shuffle(yang ? [3, 2, 2] : [3, 3, 2]); }
+  else coins = [0, 0, 0].map(() => rnd() < .5 ? 3 : 2);
+  return {coins, v: coins[0] + coins[1] + coins[2]};
+}
+/* 給自動測試和產生預覽圖用 */
+window.__ats = {GUA, EGG, CATS, st, cast, coinSVG, force:null};
+
+const SCENES = ['sIntro', 'sAsk', 'sShake', 'sBook'];
+function show(id){ SCENES.forEach(s => $('#' + s).classList.toggle('on', s === id)); window.scrollTo(0, 0); }
+
+/* 開場 */
+$('#start').addEventListener('click', () => { au(); sfx.bell(); show('sAsk'); });
+
+/* 選類別 */
+$('#cats').innerHTML = CATS.map(c => `<button class="cat" type="button" data-k="${c.k}" aria-pressed="false"><b>${c.n}</b><small>${c.d}</small></button>`).join('');
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('.cat'); if(!b) return;
+  st.cat = b.dataset.k;
+  document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#thinkTxt').textContent = `閉上眼，在心裡默念你想問的「${catOf(st.cat).n}」問題。想清楚了，再按下面的按鈕。`;
+  const th = $('#think'); const first = th.hidden; th.hidden = false;
+  if(first) th.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+});
+let motionAsked = false;
+$('#ready').addEventListener('click', async () => {
+  if(!st.cat || st.busy) return;
+  au();
+  if(st.asked.has(st.cat)){ openBook(true); return; }
+  /* iPhone 要在點擊當下請求動作感應權限 */
+  if(!motionAsked && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'){
+    motionAsked = true;
+    try{ await DeviceMotionEvent.requestPermission(); }catch(e){}
+  }
+  st.yaos = []; renderBuild(); $('#coins').innerHTML = ''; $('#yaoName').textContent = '';
+  updStep(); updTip(); show('sShake');
+});
+
+/* ========== 搖卦 ========== */
+function renderBuild(){
+  let h = '';
+  for(let i=0;i<6;i++){
+    const v = st.yaos[i];
+    if(v) h += `<div class="hl${i === st.yaos.length - 1 ? ' new' : ''}">${barHTML(v % 2)}<em>${YAO[v]}${v === 9 ? ' ○' : v === 6 ? ' ×' : ''}</em></div>`;
+    else h += '<div class="hl"><div class="bar empty"></div><em></em></div>';
+  }
+  $('#hexB').innerHTML = h;
+}
+function updStep(){ $('#yaoN').textContent = `第${cnum(st.yaos.length + 1)}爻 · 共六爻`; }
+let motionSeen = false;
+function updTip(){ $('#tip').textContent = motionSeen ? '搖一搖手機，或按住龜殼搖一搖，放開倒出銅錢' : '按住龜殼搖一搖，放開倒出銅錢'; }
+
+let shaking = false, viaMotion = false, shakeT0 = 0, rattleT = 0, lastJolt = 0;
+const canShake = () => $('#sShake').classList.contains('on') && !st.busy && st.yaos.length < 6;
+function startShake(m){
+  if(shaking || !canShake()) return;
+  shaking = true; viaMotion = !!m; shakeT0 = performance.now();
+  $('#shell').classList.remove('pour'); $('#shell').classList.add('shaking');
+  $('#coins').innerHTML = ''; $('#yaoName').textContent = '';
+  rattle();
+}
+function rattle(){ if(!shaking) return; sfx.rattle(); rattleT = setTimeout(rattle, 45 + rnd()*70); }
+function endShake(){
+  if(!shaking) return;
+  shaking = false; clearTimeout(rattleT); $('#shell').classList.remove('shaking');
+  if(performance.now() - shakeT0 < 300){ $('#tip').textContent = '再多搖一下，讓銅錢在殼裡轉一轉'; return; }
+  pour();
+}
+async function pour(){
+  st.busy = true;
+  const sh = $('#shell'); sh.classList.add('pour');
+  await sleep(reduce ? 0 : 260);
+  const r = cast(); st.yaos.push(r.v);
+  sfx.coins(); buzz([25, 40, 25]);
+  $('#coins').innerHTML = r.coins.map((c, i) => coinSVG(c === 3, i)).join('');
+  await sleep(reduce ? 80 : 620);
+  const backs = r.coins.filter(c => c === 3).length;
+  $('#yaoName').textContent = `${['三字', '一背二字', '二背一字', '三背'][backs]} → ${YAO[r.v]}`;
+  renderBuild(); sh.classList.remove('pour');
+  if(st.yaos.length < 6){ updStep(); updTip(); st.busy = false; return; }
+  $('#yaoN').textContent = '六爻已成';
+  $('#tip').textContent = '卦已成，古書翻開中……';
+  await sleep(reduce ? 300 : 1100);
+  st.busy = false; openBook(false);
+}
+const sh = $('#shell');
+sh.addEventListener('pointerdown', e => { e.preventDefault(); au(); try{ sh.setPointerCapture(e.pointerId); }catch(_){} startShake(false); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => sh.addEventListener(t, () => { if(!viaMotion) endShake(); }));
+sh.addEventListener('keydown', e => { if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); startShake(false); } });
+sh.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!viaMotion) endShake(); } });
+sh.addEventListener('contextmenu', e => e.preventDefault());
+/* 真的搖手機 */
+let lastAcc = null;
+window.addEventListener('devicemotion', e => {
+  const a = e.accelerationIncludingGravity; if(!a || a.x == null) return;
+  if(!motionSeen){ motionSeen = true; if(!shaking && !st.busy && $('#sShake').classList.contains('on')) updTip(); }
+  if(lastAcc){
+    const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
+    if(d > 16){ lastJolt = performance.now(); if(!shaking && canShake()) startShake(true); }
+  }
+  lastAcc = {x:a.x, y:a.y, z:a.z};
+});
+setInterval(() => { if(shaking && viaMotion && performance.now() - lastJolt > 450) endShake(); }, 100);
+
+/* ========== 翻書、卦頁 ========== */
+function resetBook(){
+  const b = $('#book'); b.classList.remove('open');
+  b.querySelectorAll('.leaf,.cover').forEach((el, i, all) => { el.classList.remove('flipped'); el.style.zIndex = el.classList.contains('cover') ? 10 : 2 + i; });
+}
+function renderPage(){
+  const r = st.result, g = r.g, c = catOf(r.cat);
+  $('#pHex').innerHTML = [...g.lines].map(b => barHTML(b === '1')).join('');
+  $('#pFull').textContent = g.full;
+  $('#pName').textContent = g.name;
+  $('#pNo').textContent = r.egg ? `第四卦 · 蒙卦古訓` : `第${cnum(g.no)}卦 · 上${g.up}${IMG[g.up]} 下${g.lo}${IMG[g.lo]}`;
+  $('#pLab1').textContent = r.egg ? '古訓' : '卦辭';
+  $('#pCi').textContent = r.egg ? EGG.ci : g.ci;
+  $('#pLab2').textContent = r.egg ? '白話' : '白話總斷';
+  $('#pZong').textContent = r.egg ? EGG.zong : g.zong;
+  $('#pLab3').textContent = r.egg ? c.n + '（再問）' : c.n;
+  $('#pCat').textContent = r.egg ? EGG.cat : g.cat[r.cat];
+  $('#pYaos').textContent = r.egg ? '同一個類別，這次打開網頁已經問過了。換個類別，古書照樣回答你。' : '六爻由下而上：' + r.yaos.map(v => YAO[v]).join('、');
+  const s = $('#stamp'); s.classList.remove('in'); s.classList.toggle('two', r.egg); s.textContent = r.egg ? '不告' : '斷';
+  const p = $('#page'); p.dataset.gua = g.no; p.dataset.egg = r.egg ? '1' : '0';
+}
+async function openBook(egg){
+  st.busy = true;
+  const g = egg ? GUA[3] : BY_LINES[st.yaos.map(v => v % 2).join('')];
+  st.result = {egg, g, cat:st.cat, yaos: egg ? [] : st.yaos.slice()};
+  if(!egg) st.asked.add(st.cat);
+  renderPage();
+  $('#page').hidden = true; $('#acts').hidden = true; $('#bookStage').hidden = false; resetBook();
+  show('sBook');
+  if(!reduce){
+    await sleep(450);
+    const b = $('#book'); b.classList.add('open');
+    const cover = b.querySelector('.cover'); cover.classList.add('flipped'); sfx.flip();
+    await sleep(600);
+    const leaves = [...b.querySelectorAll('.leaf')].reverse();
+    for(let i=0;i<leaves.length;i++){ leaves[i].style.zIndex = 20 + i; leaves[i].classList.add('flipped'); sfx.flip(); await sleep(egg ? 200 : 300); }
+    await sleep(450);
+  }
+  $('#bookStage').hidden = true; $('#page').hidden = false; sfx.bell();
+  await sleep(reduce ? 100 : 800);
+  $('#stamp').classList.add('in'); sfx.stamp(); buzz(60);
+  await sleep(450);
+  $('#acts').hidden = false; st.busy = false;
+}
+$('#again').addEventListener('click', () => {
+  if(st.busy) return;
+  st.cat = null; document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  $('#think').hidden = true; show('sAsk');
+});
+
+/* ========== 分享卡（1080×1620） ========== */
+function rr(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+/* 中文換行：標點不放行首 */
+function wrap(x, text, maxW){
+  const out = []; let cur = '';
+  for(const ch of text){
+    const t = cur + ch;
+    if(x.measureText(t).width > maxW && cur){ if('，。、；：！？」）'.includes(ch)){ cur = t; continue; } out.push(cur); cur = ch; }
+    else cur = t;
+  }
+  if(cur) out.push(cur); return out;
+}
+function taiji(x, cx, cy, r, light, dark){
+  x.fillStyle = light; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.fill();
+  x.fillStyle = dark; x.beginPath(); x.arc(cx, cy, r, -Math.PI/2, Math.PI/2); x.arc(cx, cy + r/2, r/2, Math.PI/2, Math.PI*1.5); x.arc(cx, cy - r/2, r/2, Math.PI/2, -Math.PI/2, true); x.fill();
+  x.beginPath(); x.arc(cx, cy - r/2, r/7, 0, Math.PI*2); x.fill();
+  x.fillStyle = light; x.beginPath(); x.arc(cx, cy + r/2, r/7, 0, Math.PI*2); x.fill();
+}
+/* 先天八卦：從上方順時針 乾、巽、坎、艮、坤、震、離、兌 */
+function bagua(x, cx, cy, R, color, barH){
+  const order = ['乾', '巽', '坎', '艮', '坤', '震', '離', '兌'], rin = R*.62, w = R*.46;
+  x.save(); x.translate(cx, cy); x.fillStyle = color; x.strokeStyle = color;
+  order.forEach((t, k) => {
+    x.save(); x.rotate(k * Math.PI/4);
+    [...TRI[t]].forEach((b, j) => { const y = -(rin + j*barH*1.7) - barH;
+      if(b === '1') x.fillRect(-w/2, y, w, barH); else { x.fillRect(-w/2, y, w*.42, barH); x.fillRect(w*.08, y, w*.42, barH); } });
+    x.restore();
+  });
+  x.lineWidth = 2; x.beginPath(); x.arc(0, 0, rin + 3*barH*1.7 + 10, 0, Math.PI*2); x.stroke();
+  x.beginPath(); x.arc(0, 0, rin - 10, 0, Math.PI*2); x.stroke();
+  x.restore();
+}
+/* 祥雲 */
+function cloud(x, cx, cy, s, color){
+  x.save(); x.translate(cx, cy); x.scale(s, Math.abs(s)); x.strokeStyle = color; x.lineWidth = 4 / Math.abs(s); x.lineCap = 'round';
+  const spiral = (ox, oy, R) => { x.beginPath(); for(let t=0;t<=Math.PI*3;t+=.1){ const r = R * (t / (Math.PI*3)); const px = ox + r*Math.cos(t), py = oy + r*Math.sin(t); t ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); };
+  spiral(0, 0, 38); spiral(62, -20, 28); spiral(-56, -12, 24);
+  x.beginPath(); x.moveTo(-110, 26); x.bezierCurveTo(-60, 46, 40, 46, 120, 22); x.stroke();
+  x.beginPath(); x.moveTo(-80, 40); x.bezierCurveTo(-20, 56, 50, 58, 140, 40); x.stroke();
+  x.restore();
+}
+function sealStamp(x, cx, cy, s, chars, SERIF){
+  x.save(); x.translate(cx, cy); x.rotate(-.14); x.globalAlpha = .93;
+  x.fillStyle = '#b8322a'; rr(x, -s/2, -s/2, s, s, 12); x.fill();
+  x.strokeStyle = '#f6ecd8'; x.lineWidth = 4; rr(x, -s/2 + 10, -s/2 + 10, s - 20, s - 20, 6); x.stroke();
+  x.fillStyle = '#f6ecd8'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  if(chars.length === 1){ x.font = `900 ${Math.round(s*.6)}px ${SERIF}`; x.fillText(chars, 0, 4); }
+  else { x.font = `900 ${Math.round(s*.36)}px ${SERIF}`; x.fillText(chars[0], 0, -s*.2); x.fillText(chars[1], 0, s*.22); }
+  let sd = 99; const sr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  x.fillStyle = 'rgba(242,232,210,.35)'; for(let i=0;i<140;i++){ x.beginPath(); x.arc((sr() - .5)*s, (sr() - .5)*s, .8 + sr()*2.2, 0, Math.PI*2); x.fill(); }
+  x.restore(); x.textBaseline = 'alphabetic';
+}
+function tinted(img, w, color){
+  const h = Math.round(w * img.naturalHeight / img.naturalWidth), o = document.createElement('canvas'); o.width = w; o.height = h;
+  const ox = o.getContext('2d'); ox.drawImage(img, 0, 0, w, h); ox.globalCompositeOperation = 'source-in'; ox.fillStyle = color; ox.fillRect(0, 0, w, h); return o;
+}
+async function makeCard(safe){
+  const r = st.result, g = r.g, c = catOf(r.cat);
+  const SERIF = safe ? 'serif' : '"Noto Serif TC", serif', KAI = safe ? 'serif' : '"LXGW WenKai TC", "Noto Serif TC", serif';
+  const ci = r.egg ? EGG.ci : g.ci, zong = r.egg ? EGG.zong : g.zong, catT = r.egg ? EGG.cat : g.cat[r.cat];
+  if(!safe && document.fonts){
+    try{ await Promise.race([Promise.all([
+      document.fonts.load('900 80px "Noto Serif TC"', '來一卦吧斷不告' + g.name + g.full + '第一二三四五六七八九十卦'),
+      document.fonts.load('700 38px "LXGW WenKai TC"', ci + c.n + '卦辭古訓白話總斷金錢卦所問'),
+      document.fonts.load('400 36px "LXGW WenKai TC"', zong + catT + '來卜一卦僅供娛樂參考')]), sleep(3000)]); }catch(e){}
+  }
+  const W = 1080, H = 1620, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  let sd = g.no * 977 + (r.egg ? 5 : 7); const sr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  /* 黑金底、燈光、星空 */
+  let gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1a130b'); gr.addColorStop(.5, '#0d0a07'); gr.addColorStop(1, '#060504');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  gr = x.createRadialGradient(540, 200, 10, 540, 200, 640); gr.addColorStop(0, 'rgba(217,178,106,.3)'); gr.addColorStop(1, 'rgba(217,178,106,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  for(let i=0;i<180;i++){ x.globalAlpha = .12 + sr()*.6; x.fillStyle = sr() < .25 ? '#fff6dc' : '#e8c77f'; x.beginPath(); x.arc(sr()*W, sr()*H, .6 + sr()*1.9, 0, Math.PI*2); x.fill(); }
+  x.globalAlpha = 1;
+  bagua(x, 540, 930, 610, 'rgba(217,178,106,.05)', 26);
+  cloud(x, 150, 130, 1, 'rgba(217,178,106,.3)'); cloud(x, 930, 120, -1, 'rgba(217,178,106,.3)');
+  cloud(x, 150, 1450, .9, 'rgba(217,178,106,.22)'); cloud(x, 930, 1440, -.9, 'rgba(217,178,106,.22)');
+  bagua(x, 540, 190, 118, 'rgba(232,199,127,.9)', 11);
+  taiji(x, 540, 190, 46, '#f3dca4', '#1a130b');
+  /* 標題 */
+  x.textAlign = 'center'; x.fillStyle = '#f3dca4'; x.font = `900 76px ${SERIF}`;
+  x.shadowColor = 'rgba(217,178,106,.6)'; x.shadowBlur = 24; x.fillText('來一卦吧', 540, 392); x.shadowBlur = 0;
+  x.fillStyle = '#d9b26a'; x.font = `700 32px ${KAI}`; x.fillText(`金錢卦 · 所問：${c.n}`, 540, 442);
+  /* 宣紙卡片：先量高度 */
+  const PX = 100, PW = 880, PAD = 64, TW = PW - PAD*2, PY = 482;
+  x.font = `700 38px ${KAI}`; const ciL = wrap(x, ci, TW);
+  x.font = `400 36px ${KAI}`; const zL = wrap(x, zong, TW), cL = wrap(x, catT, TW);
+  const LAB = 40, headH = 170;
+  let PH = PAD + headH + 30 + (LAB + 18 + ciL.length*54) + 26 + (LAB + 18 + zL.length*52) + 26 + (LAB + 18 + cL.length*52) + PAD - 10;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
+  x.fillStyle = '#f2e8d2'; x.fillRect(PX, PY, PW, PH); x.restore();
+  for(let i=0;i<520;i++){ x.strokeStyle = `rgba(110,80,40,${(.03 + sr()*.06).toFixed(3)})`; x.lineWidth = .6 + sr()*1.2;
+    const fx = PX + sr()*PW, fy = PY + sr()*PH, l = 6 + sr()*22, a = sr()*Math.PI;
+    x.beginPath(); x.moveTo(fx, fy); x.quadraticCurveTo(fx + l/2*Math.cos(a + .5), fy + l/2*Math.sin(a + .5), fx + l*Math.cos(a), fy + l*Math.sin(a)); x.stroke(); }
+  x.strokeStyle = 'rgba(120,80,40,.4)'; x.lineWidth = 2; x.strokeRect(PX + 18, PY + 18, PW - 36, PH - 36); x.lineWidth = 1; x.strokeRect(PX + 26, PY + 26, PW - 52, PH - 52);
+  /* 卦象＋卦名 */
+  const hx = PX + PAD, hy = PY + PAD;
+  [...g.lines].forEach((b, i) => { const y = hy + headH - 14 - 20 - i*27; x.fillStyle = '#2a211a';
+    if(b === '1') x.fillRect(hx, y, 150, 18); else { x.fillRect(hx, y, 63, 18); x.fillRect(hx + 87, y, 63, 18); } });
+  x.textAlign = 'left'; x.fillStyle = '#2a211a'; x.font = `900 118px ${SERIF}`; x.fillText(g.name, hx + 190, hy + 112);
+  x.fillStyle = '#6b5a45'; x.font = `700 30px ${SERIF}`;
+  x.fillText(r.egg ? `${g.full} · 第四卦古訓` : `${g.full} · 第${cnum(g.no)}卦`, hx + 192, hy + 160);
+  sealStamp(x, PX + PW - PAD - 72, hy + 78, 144, r.egg ? '不告' : '斷', SERIF);
+  let y = hy + headH + 14; x.strokeStyle = 'rgba(42,33,26,.3)'; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, y); x.lineTo(PX + PW - PAD, y); x.stroke();
+  y += 16;
+  const label = t => { x.font = `700 26px ${KAI}`; const w = x.measureText(t).width + 28; x.strokeStyle = '#b8322a'; x.lineWidth = 2; rr(x, hx, y, w, LAB, 6); x.stroke(); x.fillStyle = '#b8322a'; x.fillText(t, hx + 14, y + 29); y += LAB + 18; };
+  label(r.egg ? '古訓' : '卦辭'); x.fillStyle = '#2a211a'; x.font = `700 38px ${KAI}`; ciL.forEach(l => { y += 44; x.fillText(l, hx, y); y += 10; }); y += 26;
+  label(r.egg ? '白話' : '白話總斷'); x.fillStyle = '#2a211a'; x.font = `400 36px ${KAI}`; zL.forEach(l => { y += 42; x.fillText(l, hx, y); y += 10; }); y += 26;
+  label(r.egg ? c.n + '（再問）' : c.n); x.fillStyle = '#2a211a'; x.font = `400 36px ${KAI}`; cL.forEach(l => { y += 42; x.fillText(l, hx, y); y += 10; });
+  const paperBottom = PY + PH;
+  /* 網址、署名 */
+  x.font = `700 30px ${KAI}`; const url = '來卜一卦 ▸ jjss-c.github.io/ask-the-shell';
+  const uw = Math.min(900, x.measureText(url).width + 70);
+  x.fillStyle = 'rgba(217,178,106,.12)'; rr(x, 540 - uw/2, 1500, uw, 64, 32); x.fill();
+  x.strokeStyle = 'rgba(217,178,106,.7)'; x.lineWidth = 2; rr(x, 540 - uw/2, 1500, uw, 64, 32); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#f3dca4'; x.fillText(url, 540, 1543);
+  x.font = `400 22px ${KAI}`; x.fillStyle = 'rgba(217,178,106,.55)'; x.textAlign = 'left'; x.fillText('僅供娛樂參考 · 卦辭出自《周易》', 56, 1600);
+  x.textAlign = 'right'; let lx = W - 56;
+  if(SIG.complete && SIG.naturalWidth){ const lg = tinted(SIG, 52, '#d9b26a'); x.globalAlpha = .6; x.drawImage(lg, W - 56 - 52, 1606 - lg.height); x.globalAlpha = 1; lx -= 64; }
+  x.fillText('made by jjss_c', lx, 1600);
+  window.__ats.lastCard = {paperBottom};
+  return cv.toDataURL('image/png');
+}
+let cardFile = null;
+$('#cardBtn').addEventListener('click', async () => {
+  const b = $('#cardBtn'); b.disabled = true; b.textContent = '產生中……';
+  let url = null;
+  try{ url = await makeCard(false); }catch(e){}
+  if(!url){ try{ url = await makeCard(true); }catch(e){} }
+  if(url){
+    $('#cardImg').src = url;
+    /* 先把圖片轉成檔案備好，按下分享時才能立刻呼叫系統分享（iPhone 要求在點擊當下呼叫） */
+    cardFile = null;
+    try{
+      const bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+      const f = new File([arr], '來一卦吧分享卡.png', {type:'image/png'});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})) cardFile = f;
+    }catch(e){ cardFile = null; }
+    const can = !!cardFile;
+    $('#mshare').hidden = !can;
+    $('#mfull').className = can ? 'btn ghost' : 'btn';
+    $('#mnote').textContent = can ? '想存到相簿：按「分享圖片」，iPhone 選「儲存影像」。想邀朋友來玩：按「分享遊戲連結」，LINE 會出現遊戲預覽卡片。' : '長按圖片就能儲存（電腦按右鍵另存）。沒有出現「儲存」？在 LINE、IG 等 App 裡開啟時常會這樣，可以改用 Safari 或 Chrome 開啟，或按「全螢幕」後直接截圖。按「分享遊戲連結」會複製遊戲網址。';
+    $('#modal').hidden = false; (can ? $('#mshare') : $('#mclose')).focus();
+  }
+  else toast('分享卡產生失敗，請直接截圖畫面');
+  b.disabled = false; b.textContent = '產生分享卡';
+});
+$('#mshare').addEventListener('click', async () => {
+  if(!cardFile) return;
+  const r = st.result;
+  const text = r.egg ? '我問太多次，古書不理我了……你也來一卦：' + GAME_URL : `我卜到「${r.g.full}」！你也來一卦：` + GAME_URL;
+  try{ await navigator.share({files:[cardFile], text}); }
+  catch(e){ if(e && e.name !== 'AbortError') toast('這裡沒辦法直接分享，請長按圖片儲存或按「全螢幕」截圖'); }
+});
+/* 分享遊戲連結：只傳網址和一句邀請，LINE 會自動出現連結預覽卡片。不支援系統分享時（例如電腦）改成複製網址 */
+async function copyLink(){
+  try{ await navigator.clipboard.writeText(GAME_URL); toast('已複製遊戲連結，可以貼給朋友'); }
+  catch(e){ toast('請手動複製：' + GAME_URL); }
+}
+$('#mlink').addEventListener('click', async () => {
+  if(navigator.share){
+    try{ await navigator.share({title:'來一卦吧', text:'心裡默念一件事，搖龜殼擲銅錢，古書幫你翻到那一卦', url:GAME_URL}); }
+    catch(e){ if(e && e.name !== 'AbortError') copyLink(); }
+  } else copyLink();
+});
+$('#mclose').addEventListener('click', () => { $('#modal').hidden = true; $('#cardBtn').focus(); });
+$('#mfull').addEventListener('click', () => { $('#modal').classList.add('full'); toast('點一下圖片可以離開全螢幕'); });
+$('#cardImg').addEventListener('click', () => { if($('#modal').classList.contains('full')) $('#modal').classList.remove('full'); });
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal'){ $('#modal').classList.remove('full'); $('#modal').hidden = true; } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ $('#modal').classList.remove('full'); $('#modal').hidden = true; } });
+}
+</script>
+</body>
+</html>
