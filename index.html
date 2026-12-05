@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>來一卦吧｜易經金錢卦</title>
-<meta name="description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。易經金錢卦網頁小工具，僅供娛樂參考。">
+<title>來一卦吧｜易經銅錢卦</title>
+<meta name="description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。易經銅錢卦網頁小工具，僅供娛樂參考。">
 <meta name="theme-color" content="#0b0906">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="來一卦吧">
 <meta property="og:title" content="來一卦吧｜搖龜殼、擲銅錢，古書幫你翻到那一卦">
-<meta property="og:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。">
+<meta property="og:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。易經銅錢卦，僅供娛樂參考。">
 <meta property="og:url" content="https://jjss-c.github.io/ask-the-shell/">
 <meta property="og:image" content="https://jjss-c.github.io/ask-the-shell/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="來一卦吧｜搖龜殼、擲銅錢，古書幫你翻到那一卦">
-<meta name="twitter:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。">
+<meta name="twitter:description" content="心裡默念想問的事，搖動龜殼擲六次銅錢，古書翻到你的那一卦，鐵口直斷。易經銅錢卦，僅供娛樂參考。">
 <meta name="twitter:image" content="https://jjss-c.github.io/ask-the-shell/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +34,19 @@ button{font-family:inherit}
 #sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3dca4;animation:tw 3s infinite alternate}
 @keyframes tw{from{opacity:.1}to{opacity:.75}}
 #snd{position:fixed;top:10px;right:10px;z-index:20;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(217,178,106,.45);color:var(--gold2);font-size:19px;cursor:pointer;line-height:1}
-#stage{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:58px 18px 8px;min-height:calc(100vh - 150px)}
-.scene{display:none;text-align:center}
-.scene.on{display:block;animation:fade .5s both}
+#stage{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:58px 18px 8px;min-height:calc(100vh - 150px);display:flex;flex-direction:column}
+/* 有算命攤的畫面：撐滿一個螢幕高，攤子貼在畫面最下方 */
+#stage.hasStall{min-height:100vh;min-height:100svh;padding-bottom:0}
+.scene{display:none;text-align:center;position:relative;z-index:2}
+.scene.on{display:flex;flex-direction:column;align-items:center;flex:1 0 auto;animation:fade .5s both}
+.scene>*{max-width:100%}
+.scene>.wide{align-self:stretch}
+.onTable{margin-top:auto}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(46px,14vw,74px);letter-spacing:.14em;padding-left:.14em;margin:4px 0 6px;color:var(--gold2);text-shadow:0 0 26px rgba(217,178,106,.5)}
 h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--gold2);letter-spacing:.1em;margin:6px 0 18px}
 .sub{color:var(--gold);letter-spacing:.6em;padding-left:.6em;font-size:18px;margin:0 0 20px}
+.kicker{color:var(--dim);letter-spacing:.42em;padding-left:.42em;font-size:15px;margin:0 0 10px;font-family:'Noto Serif TC',serif;font-weight:700}
 .desc{color:#cbbd9f;line-height:1.85;font-size:16px;margin:0 auto 26px;max-width:21em}
 .btn{font-size:18px;font-weight:700;color:#1a120a;background:linear-gradient(#f2d690,#c6974a);border:0;border-radius:999px;padding:12px 28px;cursor:pointer;min-height:48px;box-shadow:0 6px 22px rgba(217,178,106,.25),inset 0 1px 0 rgba(255,255,255,.55)}
 .btn.ghost{background:rgba(0,0,0,.2);color:var(--gold2);border:1.5px solid rgba(217,178,106,.6);box-shadow:none}
@@ -55,51 +61,62 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .flame{transform-origin:85px 92px;animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{25%{transform:scale(.94,1.06) rotate(-2deg)}50%{transform:scale(1.04,.95)}75%{transform:scale(.97,1.04) rotate(2deg)}}
 /* 選類別 */
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
-.cat{display:flex;flex-direction:column;gap:4px;align-items:center;padding:14px 8px;border-radius:14px;cursor:pointer;background:rgba(0,0,0,.3);border:1.5px solid rgba(217,178,106,.4);color:var(--gold2)}
-.cat b{font-size:20px;letter-spacing:.12em;font-family:'Noto Serif TC',serif;font-weight:900}
-.cat small{font-size:13px;color:var(--dim)}
-.cat:last-child{grid-column:1 / -1}
-.cat[aria-pressed="true"]{background:linear-gradient(#f2d690,#c6974a);color:#1a120a;border-color:transparent}
-.cat[aria-pressed="true"] small{color:#4a3618}
-.think{margin:24px auto 0;max-width:420px;padding:18px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(217,178,106,.25);animation:fade .4s}
+.pick{color:#cbbd9f;font-size:16px;line-height:1.8;margin:0}
+/* 五面插在攤子上的直式布旗 */
+.cats{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2.2vw,18px);padding-top:16px}
+.cat{position:relative;width:clamp(54px,15.5vw,72px);padding:9px 0 30px;margin:0;background:none;border:0;cursor:pointer;color:var(--gold2);-webkit-tap-highlight-color:transparent}
+.cat::before{content:'';position:absolute;left:5px;top:4px;bottom:-4px;width:3px;border-radius:2px;background:linear-gradient(90deg,#8a6230,#e6c27a,#8a6230)}
+.cat::after{content:'';position:absolute;left:1px;top:0;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe7b0,#b68a3e)}
+.cloth{display:flex;align-items:center;justify-content:center;margin-left:8px;height:128px;padding-bottom:14px;background:linear-gradient(90deg,#7c1b13,#a3281d 45%,#86200f);box-shadow:inset 0 0 0 2px rgba(217,178,106,.75),inset 0 0 0 4px #7c1b13,inset 0 0 0 5px rgba(217,178,106,.4);clip-path:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%);transform-origin:0 0;animation:sway 4.5s ease-in-out infinite;transition:filter .25s,opacity .25s}
+.cat:nth-child(2) .cloth{animation-delay:-1.1s}.cat:nth-child(3) .cloth{animation-delay:-2.3s}.cat:nth-child(4) .cloth{animation-delay:-.6s}.cat:nth-child(5) .cloth{animation-delay:-3.2s}
+@keyframes sway{50%{transform:skewY(1.6deg) rotate(.6deg)}}
+.cloth b{writing-mode:vertical-rl;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(18px,5.2vw,22px);letter-spacing:.14em;line-height:1;color:var(--gold2);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cats.picked .cat .cloth{opacity:.5;filter:saturate(.6)}
+.cats .cat[aria-pressed="true"] .cloth{opacity:1;filter:drop-shadow(0 0 10px rgba(243,220,164,.8));background:linear-gradient(90deg,#c6974a,#f2d690 45%,#c99b4b);box-shadow:inset 0 0 0 2px #7c1b13,inset 0 0 0 4px #f2d690,inset 0 0 0 5px rgba(124,27,19,.5)}
+.cat[aria-pressed="true"] .cloth b{color:#5a160f;text-shadow:none}
+.cat:focus-visible{outline:none}
+.cat:focus-visible .cloth{filter:drop-shadow(0 0 6px #fff)}
+.think{margin:14px 0 0;width:min(420px,100%);padding:16px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(217,178,106,.25);animation:fade .4s}
 .think p{margin:0 0 14px;line-height:1.8;color:#e6d8bb;font-size:16px}
 .think .old{font-size:13px;color:var(--dim);margin:12px 0 0}
 /* 搖卦 */
 .step{font-family:'Noto Serif TC',serif;font-weight:900;color:var(--gold2);font-size:22px;letter-spacing:.12em;margin:0 0 14px}
-.shakeArea{display:flex;gap:14px;align-items:flex-start;justify-content:center}
-.shellCol{flex:0 1 190px;min-width:0}
-.shell{display:block;width:100%;max-width:190px;margin:0 auto;padding:0;background:none;border:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.shakeArea{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.shellCol{flex:0 1 180px;min-width:0}
+.shell{display:block;width:100%;max-width:180px;margin:0 auto -6px;padding:0;background:none;border:0;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .shell svg{display:block;width:100%;height:auto;pointer-events:none}
 .shell.shaking{cursor:grabbing}
 .shell.shaking svg{animation:shk .13s infinite}
 @keyframes shk{0%,100%{transform:none}25%{transform:translate(-6px,3px) rotate(-6deg)}50%{transform:translate(5px,-4px) rotate(5deg)}75%{transform:translate(-3px,-2px) rotate(-3deg)}}
 .shell.pour svg{animation:pour .45s}
 @keyframes pour{50%{transform:rotate(28deg) translateY(10px)}}
-.coins{display:flex;gap:6px;justify-content:center;height:58px;margin-top:8px}
+.coins{display:flex;gap:6px;justify-content:center;height:58px;margin-top:10px}
+/* 高的手機上，銅錢放在標題和攤桌中間，不要全部擠在上面 */
+#sShake .coins{margin-top:auto}
 .coin{width:52px;height:52px;animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes drop{from{transform:translateY(-70px) rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
 .yaoName{min-height:24px;margin:6px 0 0;color:var(--gold2);font-size:15px}
 .hexCol{flex:none}
-.hexB{display:flex;flex-direction:column-reverse;gap:10px;width:120px;padding:12px 10px;border:1px solid rgba(217,178,106,.3);border-radius:10px;background:rgba(0,0,0,.3)}
-.hexCap{font-size:12px;color:var(--dim);margin:6px 0 0}
+/* 攤桌上的木頭卦盤：六條虛線空位，由下往上填 */
+.hexB{display:flex;flex-direction:column-reverse;gap:10px;width:128px;padding:14px 12px;border-radius:8px;background:linear-gradient(160deg,#5a3a1c,#3a2410);box-shadow:inset 0 0 0 2px #2a190a,inset 0 0 0 3px rgba(217,178,106,.45),0 8px 14px rgba(0,0,0,.55);margin-bottom:-4px}
+.hexCap{font-size:12px;color:var(--dim);margin:0 0 6px}
 .hl{display:flex;align-items:center;gap:6px;height:16px}
 .bar{flex:none;width:62px;height:12px;display:flex;justify-content:space-between}
 .bar span{background:var(--gold);border-radius:2px;height:100%}
 .bar.yang span{width:100%}
 .bar.yin span{width:42%}
-.bar.empty{border:1px dashed rgba(217,178,106,.3);border-radius:2px}
+.bar.empty{border:2px dashed rgba(243,220,164,.45);border-radius:2px}
 .hl em{font-style:normal;font-size:12px;color:var(--gold2);white-space:nowrap}
 .hl.new .bar{animation:grow .5s}
 @keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
-.tip{color:#cbbd9f;font-size:15px;line-height:1.7;margin:16px auto 0;max-width:22em;min-height:52px}
-/* 翻書 */
-.bookStage{height:340px;perspective:1100px;display:flex;align-items:center;justify-content:center}
-.book{position:relative;width:150px;height:210px;transform-style:preserve-3d;transition:transform .6s ease}
-.book.open{transform:translateX(-75px)}
-.book .base{position:absolute;inset:0;background:var(--paper);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.tip{color:#cbbd9f;font-size:15px;line-height:1.7;margin:0 auto;max-width:22em;min-height:52px}
+/* 翻書：古書攤在攤桌上，手機上盡量放大 */
+.bookStage{--bw:clamp(150px,45vw,200px);height:calc(var(--bw) * 1.4 + 40px);perspective:1100px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.book{position:relative;width:var(--bw);height:calc(var(--bw) * 1.4);transform-style:preserve-3d;transition:transform .6s ease;transform:rotateX(14deg)}
+.book.open{transform:rotateX(14deg) translateX(calc(var(--bw) / -2))}
+.book .base{position:absolute;inset:0;background:var(--paper);border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.65)}
 .leaf,.cover{position:absolute;inset:0;transform-origin:right center;transition:transform .55s ease-in-out;border-radius:2px}
-.leaf{background:var(--paper) repeating-linear-gradient(90deg,transparent 0 13px,rgba(42,33,26,.16) 13px 15px) 12px 14px/124px 182px no-repeat;border-left:1px solid #d8ccb0}
+.leaf{background:var(--paper) repeating-linear-gradient(90deg,transparent 0 13px,rgba(42,33,26,.16) 13px 15px) 8% 7%/84% 86% no-repeat;border-left:1px solid #d8ccb0}
 .cover{background:linear-gradient(135deg,#27304a,#161b2b);border:2px solid #3b4664;z-index:10}
 .cover .slip{position:absolute;top:14px;left:14px;writing-mode:vertical-rl;background:#efe6cf;color:var(--ink);font-family:'Noto Serif TC',serif;font-weight:900;font-size:19px;padding:10px 4px;letter-spacing:.3em}
 .flipped{transform:rotateY(180deg)}
@@ -123,6 +140,33 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .stamp.in{animation:stampIn .35s forwards}
 @keyframes stampIn{0%{transform:rotate(-8deg) scale(2.2);opacity:0}70%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:.93}}
 .acts{margin-top:22px}
+@media (max-width:480px){ #sBook .page{margin:0 -8px;padding-left:18px} }
+/* ========== 算命攤（選類別、搖卦、翻書共用，固定在畫面下方） ========== */
+.stall{position:relative;flex:none;height:150px;margin:-14px -18px 0;pointer-events:none}
+.stall .ttop{position:absolute;left:2%;right:2%;top:0;height:24px;background:linear-gradient(#80532a,#5a3a1c);clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%)}
+.stall .ttop::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(30,18,8,.18) 40px 42px,transparent 42px 90px)}
+.stall .edge{position:absolute;left:2%;right:2%;top:24px;height:8px;background:#3a2410;border-top:2px solid #d9b26a;box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.stall .apron{position:absolute;left:4%;right:4%;top:32px;height:82px;background:repeating-linear-gradient(90deg,#2f1d0e 0 28px,#25170b 28px 30px)}
+.stall .banner{position:absolute;left:50%;top:32px;transform:translateX(-50%);width:clamp(150px,44%,230px);padding:10px 0 22px;text-align:center;background:linear-gradient(#a3281d,#7c1b13);box-shadow:inset 0 0 0 2px rgba(217,178,106,.8),inset 0 0 0 5px #8e2219,inset 0 0 0 6px rgba(217,178,106,.45);clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,80% 84%,70% 100%,60% 84%,50% 100%,40% 84%,30% 100%,20% 84%,10% 100%,0 84%);font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(22px,6.4vw,30px);letter-spacing:.2em;text-indent:.2em;line-height:1.2;color:var(--gold2);text-shadow:0 0 10px rgba(243,220,164,.45)}
+.stall .leg{position:absolute;top:114px;bottom:6px;width:14px;background:linear-gradient(90deg,#3a2410,#1e1208)}
+.stall .leg.l{left:7%}.stall .leg.r{right:7%}
+.stall::after{content:'';position:absolute;left:4%;right:4%;bottom:0;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.stall .prop{position:absolute;display:block}
+.stall .lantern{left:5%;top:32px;width:42px;transform-origin:50% 0;animation:lsway 3.6s ease-in-out infinite}
+@keyframes lsway{50%{transform:rotate(4deg)}}
+.stall .lglow{position:absolute;left:calc(5% - 40px);top:30px;width:122px;height:122px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,70,.38),transparent 65%);animation:breathe2 3.2s ease-in-out infinite}
+@keyframes breathe2{50%{opacity:.6}}
+.stall .burner{right:3.5%;bottom:2px;width:60px;height:96px}
+.stall .burner svg{position:absolute;left:0;bottom:0}
+.smoke{position:absolute;left:24px;bottom:56px;width:12px;height:40px}
+.smoke i{position:absolute;left:0;bottom:0;width:12px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(230,220,200,.35),transparent);animation:smoke 4.2s linear infinite;opacity:0}
+.smoke i:nth-child(2){left:6px;animation-delay:-1.4s}.smoke i:nth-child(3){left:-5px;animation-delay:-2.8s}
+@keyframes smoke{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.9}100%{transform:translate(8px,-46px) scale(1.6,2.2);opacity:0}}
+.stall .candle{left:6%;top:-58px;width:34px;display:none;z-index:3}
+.stall.withBook .candle{display:block}
+.cflame{transform-origin:17px 17px;animation:flick 1.4s ease-in-out infinite}
+.stall.after{margin-top:70px}
+@media (min-width:600px){ .stall{height:160px} }
 /* 頁尾 */
 .foot{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 18px 34px;font-size:13px;color:#a8977a;text-align:center;line-height:1.9}
 .foot p{margin:0}
@@ -154,6 +198,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
   <radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f8e0a2"/><stop offset=".55" stop-color="#c99b4b"/><stop offset="1" stop-color="#7d5722"/></radialGradient>
   <radialGradient id="cgb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9c983"/><stop offset=".55" stop-color="#ad8139"/><stop offset="1" stop-color="#6a481b"/></radialGradient>
   <radialGradient id="sg" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#9c6a35"/><stop offset=".6" stop-color="#5e3a1a"/><stop offset="1" stop-color="#2e1c0c"/></radialGradient>
+  <radialGradient id="lg" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".6" stop-color="#ff8a3d" stop-opacity=".3"/><stop offset="1" stop-color="#7c1b13" stop-opacity=".2"/></radialGradient>
   <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffc861"/><stop offset="1" stop-color="#e8722a"/></radialGradient>
 </defs></svg>
 
@@ -173,6 +218,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
     </svg>
   </div>
   <h1 id="ttl">來一卦吧</h1>
+  <p class="kicker">易經銅錢卦</p>
   <p class="sub">心誠則靈</p>
   <p class="desc">夜深了，燈還亮著。<br>默念一件放不下的事，搖動龜殼擲六次銅錢，<br>古書會翻到屬於你的那一卦。</p>
   <button class="btn" id="start" type="button">開始卜卦</button>
@@ -180,32 +226,31 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 
 <section class="scene" id="sAsk" aria-labelledby="askT">
   <h2 id="askT">你想問哪一方面？</h2>
-  <div class="cats" id="cats" role="group" aria-label="問事類別"></div>
+  <p class="pick" id="pick">點一面旗子，選你想問的事</p>
   <div class="think" id="think" hidden>
     <p id="thinkTxt">閉上眼，在心裡默念你的問題。</p>
     <button class="btn" id="ready" type="button">想好了，開始搖卦</button>
     <p class="old">古人說：一事一問，誠心問一次就好。</p>
   </div>
+  <div class="cats onTable" id="cats" role="group" aria-label="問事類別"></div>
 </section>
 
 <section class="scene" id="sShake" aria-labelledby="yaoN">
   <p class="step" id="yaoN" aria-live="polite">第一爻 · 共六爻</p>
-  <div class="shakeArea">
-    <div class="shellCol">
-      <button class="shell" id="shell" type="button" aria-label="龜殼：按住搖動，放開倒出銅錢"></button>
-      <div class="coins" id="coins" aria-hidden="true"></div>
-      <p class="yaoName" id="yaoName" aria-live="polite"></p>
-    </div>
-    <div class="hexCol"><div class="hexB" id="hexB" aria-label="卦象"></div><p class="hexCap">卦象由下往上長</p></div>
-  </div>
   <p class="tip" id="tip">按住龜殼搖一搖，放開倒出銅錢</p>
+  <div class="coins" id="coins" aria-hidden="true"></div>
+  <p class="yaoName" id="yaoName" aria-live="polite"></p>
+  <div class="shakeArea onTable wide">
+    <div class="shellCol"><button class="shell" id="shell" type="button" aria-label="龜殼：按住搖動，放開倒出銅錢"></button></div>
+    <div class="hexCol"><p class="hexCap">卦象由下往上長</p><div class="hexB" id="hexB" aria-label="卦象"></div></div>
+  </div>
 </section>
 
 <section class="scene" id="sBook" aria-label="卦頁">
-  <div class="bookStage" id="bookStage" aria-hidden="true">
+  <div class="bookStage onTable wide" id="bookStage" aria-hidden="true">
     <div class="book" id="book"><div class="base"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="cover"><span class="slip">周易</span></div></div>
   </div>
-  <article class="page" id="page" hidden>
+  <article class="page wide" id="page" hidden>
     <div class="pgHead">
       <div class="hx" id="pHex" aria-hidden="true"></div>
       <div><p class="full" id="pFull"></p><h2 class="gname" id="pName"></h2><p class="gno" id="pNo"></p></div>
@@ -221,20 +266,61 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
   </article>
   <div class="row acts" id="acts" hidden><button class="btn" id="cardBtn" type="button">產生分享卡</button><button class="btn ghost" id="again" type="button">再卜一卦</button></div>
 </section>
+
+<!-- 算命攤：木桌、「鐵口直斷」布條、燈籠、香爐（翻書時多一座燭台）。全部用 CSS／SVG 畫 -->
+<div class="stall" id="stall" aria-hidden="true" hidden>
+  <div class="lglow"></div>
+  <div class="ttop"></div><div class="edge"></div>
+  <div class="apron"></div>
+  <div class="banner" data-prop>鐵口直斷</div>
+  <div class="leg l"></div><div class="leg r"></div>
+  <svg class="prop lantern" data-prop viewBox="0 0 42 78" width="42" height="78">
+    <path d="M21 0 V10" stroke="#d9b26a" stroke-width="1.5"/>
+    <rect x="13" y="9" width="16" height="5" rx="1.5" fill="#d9b26a"/>
+    <ellipse cx="21" cy="36" rx="19" ry="23" fill="#c8331f"/>
+    <ellipse cx="21" cy="36" rx="19" ry="23" fill="url(#lg)"/>
+    <path d="M21 13 V59 M10 17 Q2 36 10 55 M32 17 Q40 36 32 55" stroke="#7c1b13" stroke-width="1.2" fill="none"/>
+    <text x="21" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#f3dca4" font-family="'Noto Serif TC',serif">卦</text>
+    <rect x="13" y="58" width="16" height="5" rx="1.5" fill="#d9b26a"/>
+    <path d="M17 63 V76 M21 63 V78 M25 63 V76" stroke="#d9b26a" stroke-width="1.6"/>
+  </svg>
+  <div class="prop burner" data-prop>
+    <div class="smoke"><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 60 62" width="60" height="62">
+      <path d="M27 2 V22 M30 0 V22 M33 3 V22" stroke="#7a4a22" stroke-width="1.6"/>
+      <circle cx="27" cy="2" r="1.6" fill="#ff8a3d"/><circle cx="30" cy="0.8" r="1.6" fill="#ff8a3d"/><circle cx="33" cy="3" r="1.6" fill="#ff8a3d"/>
+      <path d="M10 22 H50 L46 44 Q30 50 14 44 Z" fill="#b68a3e" stroke="#5c3f15" stroke-width="1.5"/>
+      <path d="M8 20 H52" stroke="#e6c27a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M6 22 Q2 30 9 32 M54 22 Q58 30 51 32" stroke="#b68a3e" stroke-width="3" fill="none"/>
+      <path d="M16 30 Q30 36 44 30" stroke="#5c3f15" stroke-width="1.3" fill="none"/>
+      <path d="M17 45 L13 60 M30 48 V61 M43 45 L47 60" stroke="#8a6230" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <svg class="prop candle" data-prop viewBox="0 0 34 72" width="34" height="72">
+    <circle cx="17" cy="15" r="14" fill="url(#lg)" opacity=".5"/>
+    <path class="cflame" d="M17 2 C21 9 21 14 17 17 C13 14 13 9 17 2 Z" fill="url(#fl)"/>
+    <path d="M17 17 V20" stroke="#2b1d10" stroke-width="1.5"/>
+    <rect x="11" y="20" width="12" height="30" rx="2" fill="#c8331f"/>
+    <rect x="11" y="20" width="4" height="30" fill="#fff" opacity=".15"/>
+    <path d="M4 50 H30 L26 56 H8 Z" fill="#d9b26a"/>
+    <rect x="15" y="56" width="4" height="8" fill="#b68a3e"/>
+    <path d="M6 64 H28 L30 70 H4 Z" fill="#d9b26a"/>
+  </svg>
+</div>
 </main>
 
 <footer class="foot">
   <p class="disc">僅供娛樂參考</p>
   <p class="disc">卦辭出自《周易》</p>
   <p><a href="https://github.com/jjss-c/ask-the-shell" target="_blank" rel="noopener">製作過程與原始碼：GitHub</a></p>
-  <p><span class="sig"><img src="data:image/png;base64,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" alt="jjss_c 的 logo" width="22" height="24"><span id="ver">v1</span> · made by jjss_c</span></p>
+  <p><span class="sig"><img src="data:image/png;base64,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" alt="jjss_c 的 logo" width="22" height="24"><span id="ver">v1.1</span> · made by jjss_c</span></p>
 </footer>
 
 <div class="modal" id="modal" hidden role="dialog" aria-label="分享卡">
   <div class="mbox">
     <img id="cardImg" alt="你的卦象分享卡">
     <p class="mnote" id="mnote"></p>
-    <div class="row mrow"><button class="btn" id="mshare" type="button" hidden>分享圖片</button><button class="btn ghost" id="mlink" type="button">分享遊戲連結</button></div>
+    <div class="row mrow"><button class="btn" id="mshare" type="button">分享圖片</button><button class="btn ghost" id="mlink" type="button">分享遊戲連結</button></div>
     <div class="row mrow"><button class="btn" id="mfull" type="button">全螢幕（方便截圖）</button><button class="btn ghost" id="mclose" type="button">關閉</button></div>
   </div>
 </div>
@@ -832,18 +918,29 @@ function cast(){
 window.__ats = {GUA, EGG, CATS, st, cast, coinSVG, force:null};
 
 const SCENES = ['sIntro', 'sAsk', 'sShake', 'sBook'];
-function show(id){ SCENES.forEach(s => $('#' + s).classList.toggle('on', s === id)); window.scrollTo(0, 0); }
+function show(id){
+  SCENES.forEach(s => $('#' + s).classList.toggle('on', s === id));
+  /* 算命攤：開場不放，其他三個畫面共用；翻書時桌上多一座燭台 */
+  const stall = $('#stall'), has = id !== 'sIntro';
+  stall.hidden = !has; $('#stage').classList.toggle('hasStall', has);
+  stall.className = 'stall' + (id === 'sBook' ? ' withBook' : '');
+  window.scrollTo(0, 0);
+}
 
 /* 開場 */
 $('#start').addEventListener('click', () => { au(); sfx.bell(); show('sAsk'); });
 
 /* 選類別 */
-$('#cats').innerHTML = CATS.map(c => `<button class="cat" type="button" data-k="${c.k}" aria-pressed="false"><b>${c.n}</b><small>${c.d}</small></button>`).join('');
+/* 五面直式布旗，點哪面就問哪一類 */
+$('#cats').innerHTML = CATS.map(c => `<button class="cat" type="button" data-k="${c.k}" aria-pressed="false" aria-label="${c.n}：${c.d}"><span class="cloth"><b>${c.n}</b></span></button>`).join('');
 $('#cats').addEventListener('click', e => {
   const b = e.target.closest('.cat'); if(!b) return;
   st.cat = b.dataset.k;
   document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  $('#thinkTxt').textContent = `閉上眼，在心裡默念你想問的「${catOf(st.cat).n}」問題。想清楚了，再按下面的按鈕。`;
+  $('#cats').classList.add('picked');
+  const c = catOf(st.cat);
+  $('#thinkTxt').textContent = `你選了「${c.n}」（${c.d}）。閉上眼，在心裡默念你的問題，想清楚了再按下面的按鈕。`;
+  $('#pick').hidden = true;
   const th = $('#think'); const first = th.hidden; th.hidden = false;
   if(first) th.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
 });
@@ -966,6 +1063,8 @@ async function openBook(egg){
     await sleep(450);
   }
   $('#bookStage').hidden = true; $('#page').hidden = false; sfx.bell();
+  /* 卦頁很長，攤子改放在整頁最下面，不蓋住正在讀的字 */
+  $('#stall').classList.add('after');
   await sleep(reduce ? 100 : 800);
   $('#stamp').classList.add('in'); sfx.stamp(); buzz(60);
   await sleep(450);
@@ -974,6 +1073,7 @@ async function openBook(egg){
 $('#again').addEventListener('click', () => {
   if(st.busy) return;
   st.cat = null; document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  $('#cats').classList.remove('picked'); $('#pick').hidden = false;
   $('#think').hidden = true; show('sAsk');
 });
 
@@ -1040,7 +1140,7 @@ async function makeCard(safe){
   if(!safe && document.fonts){
     try{ await Promise.race([Promise.all([
       document.fonts.load('900 80px "Noto Serif TC"', '來一卦吧斷不告' + g.name + g.full + '第一二三四五六七八九十卦'),
-      document.fonts.load('700 38px "LXGW WenKai TC"', ci + c.n + '卦辭古訓白話總斷金錢卦所問'),
+      document.fonts.load('700 38px "LXGW WenKai TC"', ci + c.n + '卦辭古訓白話總斷銅錢卦所問'),
       document.fonts.load('400 36px "LXGW WenKai TC"', zong + catT + '來卜一卦僅供娛樂參考')]), sleep(3000)]); }catch(e){}
   }
   const W = 1080, H = 1620, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -1061,7 +1161,7 @@ async function makeCard(safe){
   /* 標題 */
   x.textAlign = 'center'; x.fillStyle = '#f3dca4'; x.font = `900 76px ${SERIF}`;
   x.shadowColor = 'rgba(217,178,106,.6)'; x.shadowBlur = 24; x.fillText('來一卦吧', 540, 392); x.shadowBlur = 0;
-  x.fillStyle = '#d9b26a'; x.font = `700 32px ${KAI}`; x.fillText(`金錢卦 · 所問：${c.n}`, 540, 442);
+  x.fillStyle = '#d9b26a'; x.font = `700 32px ${KAI}`; x.fillText(`易經銅錢卦 · 所問：${c.n}`, 540, 442);
   /* 宣紙卡片：先量高度 */
   const PX = 100, PW = 880, PAD = 64, TW = PW - PAD*2, PY = 482;
   x.font = `700 38px ${KAI}`; const ciL = wrap(x, ci, TW);
@@ -1102,33 +1202,42 @@ async function makeCard(safe){
   window.__ats.lastCard = {paperBottom};
   return cv.toDataURL('image/png');
 }
-let cardFile = null;
+let cardFile = null, cardURL = null, cardName = '來一卦吧分享卡.png';
 $('#cardBtn').addEventListener('click', async () => {
   const b = $('#cardBtn'); b.disabled = true; b.textContent = '產生中……';
   let url = null;
   try{ url = await makeCard(false); }catch(e){}
   if(!url){ try{ url = await makeCard(true); }catch(e){} }
   if(url){
-    $('#cardImg').src = url;
+    $('#cardImg').src = url; cardURL = url;
+    const r = st.result; cardName = `來一卦吧-${r.egg ? '不告' : r.g.name + '卦'}.png`;
     /* 先把圖片轉成檔案備好，按下分享時才能立刻呼叫系統分享（iPhone 要求在點擊當下呼叫） */
     cardFile = null;
     try{
       const bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
-      const f = new File([arr], '來一卦吧分享卡.png', {type:'image/png'});
+      const f = new File([arr], cardName, {type:'image/png'});
       if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})) cardFile = f;
     }catch(e){ cardFile = null; }
     const can = !!cardFile;
-    $('#mshare').hidden = !can;
-    $('#mfull').className = can ? 'btn ghost' : 'btn';
-    $('#mnote').textContent = can ? '想存到相簿：按「分享圖片」，iPhone 選「儲存影像」。想邀朋友來玩：按「分享遊戲連結」，LINE 會出現遊戲預覽卡片。' : '長按圖片就能儲存（電腦按右鍵另存）。沒有出現「儲存」？在 LINE、IG 等 App 裡開啟時常會這樣，可以改用 Safari 或 Chrome 開啟，或按「全螢幕」後直接截圖。按「分享遊戲連結」會複製遊戲網址。';
-    $('#modal').hidden = false; (can ? $('#mshare') : $('#mclose')).focus();
+    /* 「分享圖片」一直顯示：能用系統分享就分享，不能（例如電腦）就改成下載圖片 */
+    $('#mshare').dataset.mode = can ? 'share' : 'download';
+    $('#mnote').textContent = can ? '想存到相簿：按「分享圖片」，iPhone 選「儲存影像」。想邀朋友來玩：按「分享遊戲連結」，LINE 會出現遊戲預覽卡片。' : '按「分享圖片」會把分享卡下載到電腦或手機裡。在 LINE、IG 等 App 裡打開時可能存不了，可以長按圖片儲存，或按「全螢幕」後直接截圖。按「分享遊戲連結」會複製遊戲網址。';
+    $('#modal').hidden = false; $('#mshare').focus();
   }
   else toast('分享卡產生失敗，請直接截圖畫面');
   b.disabled = false; b.textContent = '產生分享卡';
 });
+function downloadCard(){
+  if(!cardURL) return;
+  try{
+    const a = document.createElement('a'); a.href = cardURL; a.download = cardName;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('已下載分享卡圖片');
+  }catch(e){ toast('沒辦法下載，請長按圖片儲存或按「全螢幕」截圖'); }
+}
 $('#mshare').addEventListener('click', async () => {
-  if(!cardFile) return;
+  if(!cardFile){ downloadCard(); return; }
   const r = st.result;
   const text = r.egg ? '我問太多次，古書不理我了……你也來一卦：' + GAME_URL : `我卜到「${r.g.full}」！你也來一卦：` + GAME_URL;
   try{ await navigator.share({files:[cardFile], text}); }

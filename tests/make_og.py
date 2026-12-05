@@ -13,7 +13,7 @@ with sync_playwright() as p:
       document.querySelector('#start').hidden = true; document.querySelector('.desc').hidden = true;
       document.querySelectorAll('.glow,.flame').forEach(e => e.style.animation = 'none');
       const st = document.querySelector('#stage'); st.style.maxWidth = '1200px'; st.style.padding = '0'; st.style.minHeight = '630px';
-      const s = document.querySelector('#sIntro'); s.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:70px;height:630px;animation:none';
+      const s = document.querySelector('#sIntro'); s.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:70px;height:630px;animation:none';
       const left = document.createElement('div'); left.append(...[...s.children]); s.append(left);
       const right = document.createElement('div'); right.style.cssText = 'width:300px;text-align:center';
       right.innerHTML = '<div style="width:250px;margin:0 auto">' + document.querySelector('#shell').innerHTML + '</div>' +

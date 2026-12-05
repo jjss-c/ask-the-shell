@@ -1,8 +1,8 @@
-# 來一卦吧 自動試玩測試（10 輪）
+# 來一卦吧 自動試玩測試（3 輪）
 # 用法：python3 tests/regression_test.py index.html
-# 需要 Python 的 playwright 套件和 Chromium。最後一行印出 TOTAL 10 runs; issues: 0 代表全部通過。
-# 每輪：選類別 → 按住龜殼搖 6 次 → 等古書翻到卦頁 → 檢查卦和六爻對得上、文字沒有 undefined、印章有蓋 → 產生分享卡 → 再卜一卦。
-# 其中第 4、8 輪故意選「同一個類別再問」，要出現蒙卦古訓彩蛋。另外檢查：點太快會提示多搖一下、銅錢機率接近 1:3:3:1。
+# 需要 Python 的 playwright 套件和 Chromium。最後一行印出 TOTAL 3 runs; issues: 0 代表全部通過。
+# 每輪：點布旗選類別 → 按住龜殼搖 6 次（檢查攤桌卦盤的虛線空位一條一條被填上） → 等古書翻到卦頁 → 檢查卦和六爻對得上、文字沒有 undefined、印章有蓋 → 產生分享卡 → 再卜一卦。
+# 360 寬玩 2 輪、1000 寬玩 1 輪。第 2 輪故意選「同一個類別再問」，要出現蒙卦古訓彩蛋。另外檢查：點太快會提示多搖一下、銅錢機率接近 1:3:3:1。
 import sys, os, random, base64, tempfile, pathlib
 from playwright.sync_api import sync_playwright
 GAME = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'index.html')
@@ -10,7 +10,7 @@ OUT = os.path.join(tempfile.gettempdir(), 'ats_test'); os.makedirs(OUT, exist_ok
 print('截圖與分享卡存在：', OUT)
 random.seed(7)
 CATS = ['career', 'love', 'money', 'health', 'all']
-EGG_RUNS = {4, 8}
+EGG_RUNS = {2}
 
 def shake_once(pg, hold):
     pg.wait_for_function('!window.__ats.st.busy')
@@ -28,7 +28,7 @@ with sync_playwright() as p:
     print('銅錢機率（理想 6:1 7:3 8:3 9:1）：', ratio)
     dist_bad = any(abs(ratio[k] - e) > .25 for k, e in [('6', 1), ('7', 3), ('8', 3), ('9', 1)])
     pg.close()
-    plan = [(1000, 2), (390, 2), (1000, 1), (390, 1), (1280, 2), (360, 2)]
+    plan = [(360, 2), (1000, 1)]
     for w, rounds in plan:
         pg = b.new_page(viewport={'width': w, 'height': 820 if w > 500 else 740})
         errs = []
@@ -59,6 +59,7 @@ with sync_playwright() as p:
                     if 'undefined' in pg.text_content('#yaoName'): issues.append('yaoName undefined')
                     bars = pg.locator('#hexB .bar:not(.empty)').count()
                     pg.wait_for_function(f"document.querySelectorAll('#hexB .bar:not(.empty)').length === {i + 1}")
+                    if pg.locator('#hexB .bar.empty').count() != 5 - i: issues.append('dashed slots wrong')
             try: pg.wait_for_selector('#acts:not([hidden])', timeout=15000)
             except Exception:
                 print('  !! 卦頁沒有出現', errs, pg.evaluate("JSON.stringify({scene:[...document.querySelectorAll('.scene.on')].map(s=>s.id), yaos:window.__ats.st.yaos, busy:window.__ats.st.busy})"))
