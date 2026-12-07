@@ -1,7 +1,7 @@
 # 來一卦吧 自動試玩測試（3 輪）
 # 用法：python3 tests/regression_test.py index.html
 # 需要 Python 的 playwright 套件和 Chromium。最後一行印出 TOTAL 3 runs; issues: 0 代表全部通過。
-# 每輪：點布旗選類別 → 按住龜殼搖 6 次（檢查攤桌卦盤的虛線空位一條一條被填上） → 等古書翻到卦頁 → 檢查卦和六爻對得上、文字沒有 undefined、印章有蓋 → 產生分享卡 → 再卜一卦。
+# 每輪：點龜殼選類別 → 按住龜殼搖 6 次（檢查卦盤的虛線空位一條一條被填上） → 等古書翻到卦頁 → 檢查卦和六爻對得上、文字沒有 undefined、印章有蓋 → 產生分享卡 → 再卜一卦。
 # 360 寬玩 2 輪、1000 寬玩 1 輪。第 2 輪故意選「同一個類別再問」，要出現蒙卦古訓彩蛋。另外檢查：點太快會提示多搖一下、銅錢機率接近 1:3:3:1。
 import sys, os, random, base64, tempfile, pathlib
 from playwright.sync_api import sync_playwright
