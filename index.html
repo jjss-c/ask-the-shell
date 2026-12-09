@@ -33,7 +33,7 @@ button{font-family:inherit}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3dca4;animation:tw 3s infinite alternate}
 @keyframes tw{from{opacity:.1}to{opacity:.75}}
-#snd{position:fixed;top:10px;right:10px;z-index:20;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(217,178,106,.45);color:var(--gold2);font-size:19px;cursor:pointer;line-height:1}
+#snd{position:fixed;top:10px;right:10px;z-index:20;width:44px;height:44px;border-radius:50%;background:#22180e;border:1px solid rgba(217,178,106,.55);box-shadow:0 2px 10px rgba(0,0,0,.55);color:var(--gold2);font-size:19px;cursor:pointer;line-height:1}
 .corners{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .corners .cl{position:absolute;width:clamp(118px,32vw,230px);height:auto;fill:none;stroke:rgba(217,178,106,.26);stroke-width:4;stroke-linecap:round}
 .corners .tl{left:-14px;top:58px}
@@ -107,7 +107,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .yaoName{margin:0;min-height:1.5em;line-height:1.5;color:var(--gold2);font-size:21px;font-weight:700;letter-spacing:.04em}
 /* 木頭卦盤（放大 1.2 倍）：六條虛線空位，由下往上填 */
 .hexCol{flex:none;zoom:1.2}
-.hexB{display:flex;flex-direction:column-reverse;gap:10px;width:128px;padding:14px 12px;border-radius:8px;background:linear-gradient(160deg,#5a3a1c,#3a2410);box-shadow:inset 0 0 0 2px #2a190a,inset 0 0 0 3px rgba(217,178,106,.45),0 8px 14px rgba(0,0,0,.55);margin-bottom:-4px}
+.hexB{display:flex;flex-direction:column-reverse;gap:10px;width:140px;padding:14px 12px;border-radius:8px;background:linear-gradient(160deg,#5a3a1c,#3a2410);box-shadow:inset 0 0 0 2px #2a190a,inset 0 0 0 3px rgba(217,178,106,.45),0 8px 14px rgba(0,0,0,.55);margin-bottom:-4px}
 .hexCap{font-size:14px;color:var(--dim);margin:0 0 6px}
 .hl{display:flex;align-items:center;gap:6px;height:16px}
 .bar{flex:none;width:62px;height:12px;display:flex;justify-content:space-between}
@@ -115,7 +115,8 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .bar.yang span{width:100%}
 .bar.yin span{width:42%}
 .bar.empty{border:2px dashed rgba(243,220,164,.45);border-radius:2px}
-.hl em{font-style:normal;font-size:14px;color:var(--gold2);white-space:nowrap}
+/* 記號欄固定寬度、文字置中：「少陰」和「老陽 ○」一樣寬，卦盤左右留白平均 */
+.hl em{flex:none;width:48px;text-align:center;font-style:normal;font-size:14px;color:var(--gold2);white-space:nowrap}
 .hl.new .bar{animation:grow .5s}
 @keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
 .tip{color:#cbbd9f;font-size:16px;line-height:1.7;margin:0 auto;max-width:22em;min-height:52px}
@@ -141,15 +142,11 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .gname{font-family:'Noto Serif TC',serif;font-weight:900;font-size:54px;margin:0;line-height:1.05;letter-spacing:.06em;color:var(--ink);text-shadow:none}
 .gno{margin:6px 0 0;color:#6b5a45;font-size:16px}
 .gno span{white-space:nowrap}
+.gno .dot{font-style:normal}
 .lab{display:inline-block;margin:30px 0 10px;font-size:16px;font-weight:700;color:var(--red);border:1.5px solid var(--red);padding:2px 10px;border-radius:3px;letter-spacing:.2em}
 .ci{font-size:20px;line-height:1.6;margin:0;font-weight:700;letter-spacing:.12em}
-/* 跟分享卡一樣：卦辭直排在右（像古書一樣由右往左讀，紅框小標在最右邊），白話橫排在左，中間一條細直線 */
-.pgBody{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px;margin-top:26px}
-.ciBox{flex:none;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px;padding-left:14px;border-left:1px solid rgba(42,33,26,.22)}
-.txtCol{flex:1 1 auto;min-width:0}
-.txtCol .lab:first-child{margin-top:0}
-.ciBox .lab{writing-mode:vertical-rl;margin:0;padding:10px 3px;letter-spacing:.3em}
-.ciBox .ci{writing-mode:vertical-rl;height:calc(var(--n,8) * 1.12em);text-orientation:mixed}
+/* 跟分享卡一樣，全部橫排、由上往下：卦辭 → 白話總斷 → 類別 */
+.lab.first{margin-top:26px}
 .zong,.catT{font-size:18px;line-height:1.8;margin:0}
 .yaos{font-size:15px;color:#8a775c;margin:26px 0 0;line-height:1.6}
 /* 印章跟分享卡一樣，蓋在卦名的右邊 */
@@ -158,7 +155,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 .stamp.in{animation:stampIn .35s forwards}
 @keyframes stampIn{0%{transform:rotate(-8deg) scale(2.2);opacity:0}70%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:.93}}
 .acts{margin-top:22px}
-@media (max-width:480px){ #sBook .page{margin:0 -8px;padding-left:18px} .stamp{width:64px;height:64px;font-size:38px;right:54px} .stamp.two{font-size:25px} .pgHead{padding-right:70px;gap:12px} .gno{font-size:14px} }
+@media (max-width:480px){ #sBook .page{margin:0 -8px;padding-left:18px} .stamp{width:64px;height:64px;font-size:38px;right:54px} .stamp.two{font-size:25px} .pgHead{padding-right:70px;gap:12px} .gno{font-size:14px} .gno span{display:block} .gno .dot{display:none} }
 /* 頁尾 */
 .foot{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 18px 34px;font-size:15px;color:#a8977a;text-align:center;line-height:1.9}
 .foot p{margin:0}
@@ -230,7 +227,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
 
 <section class="scene" id="sShake" aria-labelledby="yaoN">
   <p class="step" id="yaoN" aria-live="polite">第一爻 · 共六爻</p>
-  <p class="tip" id="tip">按住龜殼搖一搖，放開倒出銅錢</p>
+  <p class="tip" id="tip"></p>
   <div class="shakeArea wide">
     <div class="shellCol"><button class="shell" id="shell" type="button" aria-label="龜殼：按住搖動，放開倒出銅錢"></button></div>
     <div class="hexCol"><p class="hexCap">卦象由下往上長</p><div class="hexB" id="hexB" aria-label="卦象"></div></div>
@@ -250,15 +247,12 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
       <div class="hx" id="pHex" aria-hidden="true"></div>
       <div><p class="full" id="pFull"></p><h2 class="gname" id="pName"></h2><p class="gno" id="pNo"></p></div>
     </div>
-    <div class="pgBody">
-      <div class="ciBox" id="ciBox"><span class="lab" id="pLab1">卦辭</span><p class="ci" id="pCi"></p></div>
-      <div class="txtCol">
-        <span class="lab" id="pLab2">白話總斷</span>
-        <p class="zong" id="pZong"></p>
-        <span class="lab" id="pLab3"></span>
-        <p class="catT" id="pCat"></p>
-      </div>
-    </div>
+    <span class="lab first" id="pLab1">卦辭</span>
+    <p class="ci" id="pCi"></p>
+    <span class="lab" id="pLab2">白話總斷</span>
+    <p class="zong" id="pZong"></p>
+    <span class="lab" id="pLab3"></span>
+    <p class="catT" id="pCat"></p>
     <p class="yaos" id="pYaos"></p>
     <div class="stamp" id="stamp" aria-hidden="true">斷</div>
   </article>
@@ -271,7 +265,7 @@ h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:26px;color:var(--
   <p class="disc">純屬娛樂，如有雷同，便是天意</p>
   <p class="disc">卦辭出自《周易》</p>
   <p><a href="https://github.com/jjss-c/ask-the-shell" target="_blank" rel="noopener">製作過程與原始碼：GitHub</a></p>
-  <p><span class="sig"><img id="footLogo" alt="" width="22" height="24"><span id="ver">v1.3</span> · made by jjss_c</span></p>
+  <p><span class="sig"><img id="footLogo" alt="" width="22" height="24"><span id="ver">v1.3.1</span> · made by jjss_c</span></p>
 </footer>
 
 <div class="modal" id="modal" hidden role="dialog" aria-label="分享卡">
@@ -925,8 +919,7 @@ function renderBuild(){
   $('#hexB').innerHTML = h;
 }
 function updStep(){ $('#yaoN').textContent = `第${cnum(st.yaos.length + 1)}爻 · 共六爻`; }
-let motionSeen = false;
-function updTip(){ $('#tip').textContent = motionSeen ? '搖一搖手機，或按住龜殼搖一搖，放開倒出銅錢' : '按住龜殼搖一搖，放開倒出銅錢'; }
+function updTip(){ $('#tip').textContent = '搖搖手機或按住龜殼，放開倒出銅錢'; }
 
 let shaking = false, viaMotion = false, shakeT0 = 0, rattleT = 0, lastJolt = 0;
 const canShake = () => $('#sShake').classList.contains('on') && !st.busy && st.yaos.length < 6;
@@ -971,7 +964,6 @@ sh.addEventListener('contextmenu', e => e.preventDefault());
 let lastAcc = null;
 window.addEventListener('devicemotion', e => {
   const a = e.accelerationIncludingGravity; if(!a || a.x == null) return;
-  if(!motionSeen){ motionSeen = true; if(!shaking && !st.busy && $('#sShake').classList.contains('on')) updTip(); }
   if(lastAcc){
     const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
     if(d > 16){ lastJolt = performance.now(); if(!shaking && canShake()) startShake(true); }
@@ -990,11 +982,10 @@ function renderPage(){
   $('#pHex').innerHTML = [...g.lines].map(b => barHTML(b === '1')).join('');
   $('#pFull').textContent = g.full;
   $('#pName').textContent = g.name;
-  /* 分兩段，手機上換行時不會把「上艮山」切開 */
-  $('#pNo').innerHTML = r.egg ? `<span>第四卦</span> · <span>蒙卦古訓</span>` : `<span>第${cnum(g.no)}卦</span> · <span>上${g.up}${IMG[g.up]} 下${g.lo}${IMG[g.lo]}</span>`;
+  /* 分兩段，手機上直接分成兩行、不顯示「·」 */
+  $('#pNo').innerHTML = r.egg ? `<span>第四卦</span><i class="dot"> · </i><span>蒙卦古訓</span>` : `<span>第${cnum(g.no)}卦</span><i class="dot"> · </i><span>上${g.up}${IMG[g.up]} 下${g.lo}${IMG[g.lo]}</span>`;
   $('#pLab1').textContent = r.egg ? '古訓' : '卦辭';
   $('#pCi').textContent = r.egg ? EGG.ci : g.ci;
-  { const n = [...$('#pCi').textContent].length, cols = Math.ceil(n / (innerWidth < 480 ? 19 : 13)); $('#pCi').style.setProperty('--n', Math.ceil(n / cols)); }
   $('#pLab2').textContent = r.egg ? '白話' : '白話總斷';
   $('#pZong').textContent = r.egg ? EGG.zong : g.zong;
   $('#pLab3').textContent = r.egg ? c.n + '（再問）' : c.n;
@@ -1120,14 +1111,11 @@ async function makeCard(safe){
   x.globalAlpha = 1;
   /* 宣紙卡片：先量高度 */
   const PX = 100, PW = 880, PAD = 64, TW = PW - PAD*2, PY0 = 482;
-  /* 卦辭直排在宣紙右側（由右往左讀），白話橫排在左側 */
-  const LAB = 40, headH = 170, CELL = 50, PITCH = 62, VLAB = 44;
-  const ciCh = [...ci], ciCols = Math.ceil(ciCh.length / 11), ciPer = Math.ceil(ciCh.length / ciCols);
-  const vW = VLAB + 22 + ciCols * PITCH, vH = Math.max((ciPer + 1) * CELL, 2 * 34 + 24);
-  const TW2 = TW - vW - 40;
-  x.font = `400 36px ${KAI}`; const zL = wrap(x, zong, TW2), cL = wrap(x, catT, TW2);
-  const txtH = (LAB + 18 + zL.length*52) + 26 + (LAB + 18 + cL.length*52);
-  const bodyH = Math.max(vH + 10, txtH);
+  /* 全部橫排、由上往下：卦辭 → 白話總斷 → 類別 */
+  const LAB = 40, headH = 170;
+  x.font = `700 40px ${KAI}`; const ciL = wrap(x, ci, TW);
+  x.font = `400 36px ${KAI}`; const zL = wrap(x, zong, TW), cL = wrap(x, catT, TW);
+  const bodyH = (LAB + 18 + ciL.length*54) + 26 + (LAB + 18 + zL.length*52) + 26 + (LAB + 18 + cL.length*52);
   let PH = PAD + headH + 30 + bodyH + PAD + 6;
   /* 宣紙下面還有空間時，把八卦盤、標題、宣紙往下拉開，讓上下留白平均（最多拉 110） */
   const EX = Math.max(0, Math.min(110, 1440 - (PY0 + PH))), PY = PY0 + EX;
@@ -1158,22 +1146,7 @@ async function makeCard(safe){
   let y = hy + headH + 14; x.strokeStyle = 'rgba(42,33,26,.3)'; x.lineWidth = 2; x.beginPath(); x.moveTo(hx, y); x.lineTo(PX + PW - PAD, y); x.stroke();
   y += 16;
   const label = t => { x.font = `700 26px ${KAI}`; const w = x.measureText(t).width + 28; x.strokeStyle = '#b8322a'; x.lineWidth = 2; rr(x, hx, y, w, LAB, 6); x.stroke(); x.fillStyle = '#b8322a'; x.fillText(t, hx + 14, y + 29); y += LAB + 18; };
-  { /* 直排卦辭：紅框小標在最右，字一欄一欄往左排 */
-    const RX = PX + PW - PAD, top = y + 6, lt = r.egg ? '古訓' : '卦辭';
-    x.strokeStyle = '#b8322a'; x.lineWidth = 2; rr(x, RX - VLAB, top, VLAB, 2 * 34 + 24, 6); x.stroke();
-    x.fillStyle = '#b8322a'; x.font = `700 28px ${KAI}`; x.textAlign = 'center';
-    [...lt].forEach((ch, i) => x.fillText(ch, RX - VLAB/2, top + 42 + i * 34));
-    x.fillStyle = '#2a211a'; x.font = `700 40px ${KAI}`;
-    const PUN = '，。、；：';
-    /* 標點不放在一欄的開頭：擠到上一欄的最後一格 */
-    let col = 0, row = 0;
-    ciCh.forEach(ch => { if(row >= ciPer && !(PUN.includes(ch) && row === ciPer)){ col++; row = 0; }
-      const cx = RX - VLAB - 22 - PITCH/2 - col * PITCH, cy = top + row * CELL + 38;
-      if(PUN.includes(ch)) x.fillText(ch, cx + 12, cy - 14); else x.fillText(ch, cx, cy); row++; });
-    x.textAlign = 'left';
-    /* 直排和橫排中間的細直線 */
-    const sx = RX - vW - 20; x.strokeStyle = 'rgba(42,33,26,.22)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(sx, top); x.lineTo(sx, top + bodyH - 10); x.stroke();
-  }
+  label(r.egg ? '古訓' : '卦辭'); x.fillStyle = '#2a211a'; x.font = `700 40px ${KAI}`; ciL.forEach(l => { y += 44; x.fillText(l, hx, y); y += 10; }); y += 26;
   label(r.egg ? '白話' : '白話總斷'); x.fillStyle = '#2a211a'; x.font = `400 36px ${KAI}`; zL.forEach(l => { y += 42; x.fillText(l, hx, y); y += 10; }); y += 26;
   label(r.egg ? c.n + '（再問）' : c.n); x.fillStyle = '#2a211a'; x.font = `400 36px ${KAI}`; cL.forEach(l => { y += 42; x.fillText(l, hx, y); y += 10; });
   const paperBottom = PY + PH;

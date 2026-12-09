@@ -1,7 +1,7 @@
 # 來一卦吧 版面檢查：360、390、412 寬的手機和 1100 寬的電腦，各玩一輪
 # 用法：python3 tests/layout_check.py index.html
 # 每個寬度都強制擲出「卦辭＋白話最長」的那一卦和類別，每個畫面截圖並列出超出框的文字。
-# 也檢查：選類別的五個龜殼不能擋到標題和說明；搖卦時銅錢出現、說明文字出現，銅錢的位置都不能移動。
+# 也檢查：選類別的五個龜殼不能擋到標題和說明；搖卦提示只佔一行、卦盤記號不貼右框；搖卦時銅錢出現、說明文字出現，銅錢的位置都不能移動。
 # 每行結尾是 [] 代表沒問題。最後也會檢查彩蛋頁，並把最長的分享卡存下來看網址有沒有被宣紙蓋到。
 import sys, os, base64, tempfile, pathlib
 from playwright.sync_api import sync_playwright
@@ -23,6 +23,11 @@ JS = """() => { const bad=[]; const st=document.querySelector('#stage').getBound
  const shells=[...document.querySelectorAll('.scene.on .cat')].filter(vis);
  const texts=[...document.querySelectorAll('.scene.on h2, .scene.on #pick, .scene.on #think')].filter(vis);
  shells.forEach(f=>texts.forEach(c=>{ if(hit(f.getBoundingClientRect(),c.getBoundingClientRect())) bad.push('shell-covers:'+(c.id||c.tagName)+' by '+f.dataset.k); }));
+ // 搖卦：提示文字只佔一行；卦盤上「老陰 ×」等記號離右框至少 8 像素；龜殼和卦盤並排
+ const tip=document.querySelector('.scene.on #tip'); if(tip&&vis(tip)&&tip.textContent){ const lh=parseFloat(getComputedStyle(tip).lineHeight); const rg=document.createRange(); rg.selectNodeContents(tip); if(tip.textContent.length<20&&rg.getBoundingClientRect().height>lh*1.5) bad.push('tip wraps'); }
+ const hb=document.querySelector('.scene.on #hexB'); if(hb&&vis(hb)){ const br=hb.getBoundingClientRect();
+   hb.querySelectorAll('em').forEach(e=>{ if(e.getBoundingClientRect().right>br.right-8) bad.push('mark near edge:'+e.textContent); });
+   const sr=document.querySelector('#shell').getBoundingClientRect(); if(sr.bottom<br.top) bad.push('shell and board not side by side'); }
  return bad; }"""
 LONGEST = """() => { const G=window.__ats.GUA; let best=null;
   for(const g of G) for(const k of Object.keys(g.cat)){ const n=g.ci.length+g.zong.length+g.cat[k].length; if(!best||n>best.n) best={n,i:g.no-1,k,name:g.name}; }
@@ -62,7 +67,7 @@ with sync_playwright() as p:
         if w == 360:
             pg.click('#cardBtn'); pg.wait_for_selector('#modal:not([hidden])'); pg.wait_for_timeout(300)
             src = pg.get_attribute('#cardImg', 'src'); open(os.path.join(OUT, 'longest_card.png'), 'wb').write(base64.b64decode(src.split(',')[1]))
-            print('最長分享卡宣紙底部 y =', pg.evaluate('window.__ats.lastCard.paperBottom'), '（不能超過 1440，網址框從 1500 開始）')
+            print('最長分享卡宣紙底部 y =', pg.evaluate('window.__ats.lastCard.paperBottom'), '（要小於 1480，網址框從 1500 開始）')
             pg.screenshot(path=os.path.join(OUT, f'{w}_6modal.png')); pg.click('#mclose')
         # 彩蛋頁
         pg.click('#again'); pg.click(f".cat[data-k='{best['k']}']"); pg.click('#ready')

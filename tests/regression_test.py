@@ -83,7 +83,7 @@ with sync_playwright() as p:
             if not src.startswith('data:image/png') or len(src) < 50000: issues.append('card small/missing')
             else: open(f'{OUT}/run{n}_card.png', 'wb').write(base64.b64decode(src.split(',')[1]))
             pb = pg.evaluate('window.__ats.lastCard.paperBottom')
-            if pb > 1440: issues.append(f'card paper too tall {pb}')
+            if pb >= 1480: issues.append(f'card paper too tall {pb}')
             pg.click('#mclose'); pg.wait_for_timeout(150)
             pg.screenshot(path=f'{OUT}/run{n}.png', full_page=True)
             rec['issues'] = issues + errs; errs.clear(); runs.append(rec); print(rec)

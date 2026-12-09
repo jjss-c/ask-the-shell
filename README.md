@@ -18,7 +18,7 @@
 
 1. **選類別**：五個龜殼上刻著事業學業、感情人際、財運、健康、綜合，點一個，然後在心裡默念你的問題（不用打字）。
 2. **搖卦**：按住龜殼搖一搖、放開倒出三枚銅錢；手機也可以真的搖。一共擲六次，卦盤的六條虛線由下往上一條一條填滿。
-3. **翻書**：古書打開、書頁翻動，停在你的那一卦，蓋上朱砂紅的「斷」字印章。卦辭像古書一樣直排，白話解說橫排在旁邊。
+3. **翻書**：古書打開、書頁翻動，停在你的那一卦，蓋上朱砂紅的「斷」字印章。卦辭、白話解說和你問的類別由上往下排，手機上也好讀。
 4. **分享**：產生分享卡傳給朋友，或再卜一卦。
 
 還有一個藏起來的彩蛋：同一件事一直問的話……古書可能不太想理你。
@@ -55,6 +55,7 @@
 
 | 版本 | 改了什麼 |
 | --- | --- |
+| v1.3.1 | 手機實測後的小修正：卦辭改回橫的（直的在手機上會被拆開）、搖卦提示更短、卦盤加寬、聲音按鈕不再擋到書頁 |
 | v1.3 | 拿掉算命攤，少滑很多：改成點刻字的龜殼選類別、銅錢放大兩倍、卦辭直排（卦頁和分享卡）、四角加祥雲、小字放大 |
 | v1.1 | 加上算命攤場景：點布旗選類別、桌上卦盤顯示搖卦進度、古書攤在桌上；電腦也能下載分享卡 |
 | v1 | 第一版：搖卦、翻書、64 卦、朱砂印章、音效、分享卡、同一件事一直問的彩蛋 |
@@ -83,7 +84,7 @@ This is a small web tool for I Ching coin reading. (The I Ching, or "Book of Cha
 
 1. **Choose a topic**: Tap one of five tortoise shells. Each shell has a topic on it: work and school, love and people, money, health, or everything. Then think of your question. You don't type it.
 2. **Shake**: Hold the shell to shake it, and let go to drop three coins. On a phone, you can also really shake the phone. You do this six times. There are six empty lines on a small wooden board. Each time, one line is filled in, from the bottom to the top.
-3. **The book opens**: The pages turn and stop at your hexagram. A red stamp with the word "斷" (the answer) lands on the page. The old text goes from top to bottom, like in an old book. The everyday reading is next to it.
+3. **The book opens**: The pages turn and stop at your hexagram. A red stamp with the word "斷" (the answer) lands on the page. The old text comes first. The everyday reading and your topic come under it, so it is easy to read on a phone.
 4. **Share**: Make a share card for your friends, or ask again.
 
 There is also one hidden surprise. If you keep asking about the same thing… the old book may not want to answer you.
@@ -120,6 +121,7 @@ The full dev log is in [DEVLOG.md](DEVLOG.md). It is in Chinese.
 
 | Version | What changed |
 | --- | --- |
+| v1.3.1 | Small fixes after testing on phones. The old text goes left to right again (top to bottom was hard to read on a small screen). A shorter tip, a wider board, and the sound button no longer covers the page. |
 | v1.3 | No more fortune-teller's table, so you scroll much less. Now you tap a shell with a topic on it. The coins are twice as big. The old text goes from top to bottom (on the page and the share card). Gold clouds in the corners, and bigger small text. |
 | v1.1 | A fortune-teller's table: tap a flag to choose a topic, see your progress on the table, and the book opens on the table. You can also download the share card on a computer. |
 | v1 | First version: shaking, the book, 64 hexagrams, the red stamp, sounds, the share card, and the "same question again" surprise |
